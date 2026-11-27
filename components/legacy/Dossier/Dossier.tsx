@@ -94,6 +94,11 @@ export default function Dossier() {
                 <span className={styles['asset-desc']}>Private, offline medical papers app for Indian families (In Development)</span>
               </div>
               <div className={styles['asset-row']}>
+                <span className={styles['asset-name']}>Moolu</span>
+                <span className={styles['asset-sep']}>·</span>
+                <span className={styles['asset-desc']}>Private, offline debt-freedom coach, working name (In Development)</span>
+              </div>
+              <div className={styles['asset-row']}>
                 <span className={styles['asset-name']}>insaneFit</span>
                 <span className={styles['asset-sep']}>·</span>
                 <span className={styles['asset-desc']}>Private, offline fitness and food app (In Development, running on my iPhone)</span>
