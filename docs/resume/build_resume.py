@@ -110,7 +110,7 @@ para('<b>PAARTH</b>&nbsp; |&nbsp; <i>Claude Code, MCP, Python</i>&nbsp; |&nbsp; 
 bullet('A routing layer for AI coding tools: picks the workflow and skills for each request, keeps memory between sessions, asks before risky commands, and can switch to a free local model.')
 para('<b>Trinetra</b>&nbsp; |&nbsp; <i>Swift, SwiftUI, agent hooks</i>&nbsp; |&nbsp; trinetra.animeshbasak.com&nbsp; (v0.1, MIT)', space=0.8)
 bullet('A macOS menu bar app that keeps the Mac awake, lid closed included, exactly while Claude Code, Codex, Gemini CLI or Cursor agents work; live agent list, session summaries and a system monitor.')
-para('<b>Also building:</b> Lakshya Hub (Next.js, LLMs: résumé to tracked application, personal beta) and Glass (a Fire TV home screen with a Claude assistant, in daily use). Demos at animeshbasak.com.', space=0.6)
+para('<b>Also building:</b> Lakshya Hub (Next.js, LLMs: résumé to tracked application, personal beta) and Lumen (an ad-free Fire TV home screen with a Claude assistant, in daily use). Demos at animeshbasak.com.', space=0.6)
 
 heading('EDUCATION')
 para('<b>B.Tech, Computer Science and Engineering</b> - Inderprastha Engineering College, Delhi NCR&nbsp; |&nbsp; 2014 - 2018')
