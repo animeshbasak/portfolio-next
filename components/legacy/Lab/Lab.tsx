@@ -115,6 +115,20 @@ const PROJECTS: Project[] = [
     tags: ['React Native', 'Expo', 'TypeScript', 'SQLCipher', 'On-device OCR', 'Hindi'],
   },
   {
+    id: 'moolu',
+    name: <>Moo<em>lu</em></>,
+    url: 'moolu · working name · in development',
+    badge: 'M',
+    live: false,
+    status: 'In Development · Concept screens · Working name',
+    video: 'moolu-demo',
+    single: true,
+    alt: 'Moolu concept design screens, marked as concept: the welcome screen with its mascot, choosing how to bring in your numbers, the privacy promises, and the lock screen with the mascot asleep at night.',
+    description:
+      'A private, offline debt-freedom coach for iOS and Android: track loans, credit cards and EMIs and get a plan to pay them off, with a mascot whose mood follows your money health. It reads a screenshot, a PDF statement or a spreadsheet on the phone itself, and you check every number before it is saved. No bank login, no SMS reading, no ads, no loan offers. Built with Expo, React Native and TypeScript on an encrypted on-device database, with a property-tested finance engine that follows India\'s card EMI rules, in English and Hindi, and 1,100+ automated tests. In development and not yet on a phone; the screens shown are concept designs and Moolu is a working name.',
+    tags: ['React Native', 'Expo', 'TypeScript', 'SQLCipher', 'On-device OCR', 'Property tests'],
+  },
+  {
     id: 'insanefit',
     name: <>insane<em>Fit</em></>,
     url: 'insanefit · in development',
