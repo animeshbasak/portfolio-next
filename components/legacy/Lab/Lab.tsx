@@ -60,16 +60,16 @@ const PROJECTS: Project[] = [
   },
   {
     id: 'firetv',
-    name: <>Glass <em>by insanemesh</em></>,
-    url: 'Glass 2.0 · Fire TV home screen · built on dumbtv',
-    badge: 'G',
+    name: <>Lu<em>men</em></>,
+    url: 'Lumen · Fire TV home screen · built on dumbtv',
+    badge: 'L',
     live: true,
-    status: 'v2.0 · In Daily Use · Built on dumbtv (MIT)',
+    status: 'In Daily Use · Early access · Built on dumbtv (MIT)',
     video: 'glass-demo',
     single: true,
-    alt: 'Glass demo on a TV: the home screen with every app on one glass row, a search for horror across every app, the Tonight genre wheel landing on a film, the Ambient screen with time, sun, weather, air and crypto, and the phone remote with Jarvis.',
+    alt: 'Lumen demo on a TV (recorded when it was called Glass): the home screen with every app on one glass row, a search for horror across every app, the Tonight genre wheel landing on a film, the Ambient screen with time, sun, weather, air and crypto, and the phone remote with the assistant.',
     description:
-      "An Apple TV-style home screen for my Fire TV, built on the open-source dumbtv, which strips Amazon's ads and tracking without rooting. Glass adds a frosted-glass home whose light follows the time of day, one search that looks inside every streaming app and opens Netflix, Prime Video or JioHotstar straight to the title, and Tonight, a genre wheel for picking what to watch. Picks learn what I watch, and that profile stays on the TV. An always-on Ambient screen shows the weather, air quality and crypto; my phone becomes the remote with a QR code and plays music from YouTube; and Jarvis, a Claude assistant, answers out loud and acts. From the remote it also sends tasks to Claude Code and Codex on my Mac.",
+      "A calm, ad-free home screen for my Fire TV, built on the open-source dumbtv, which strips Amazon's ads and tracking without rooting. Lumen, formerly Glass, adds a frosted-glass home whose light follows the time of day, one search that looks inside every streaming app and opens Netflix, Prime Video or JioHotstar straight to the title, and Tonight, a genre wheel for picking what to watch. Picks learn what I watch, and that profile stays on the TV. An always-on Ambient screen shows the weather, air quality and crypto; my phone becomes the remote with a QR code and plays music from YouTube; and Paarth, a Claude assistant, finds a title from a description and opens it in the right app. From the remote it also sends tasks to Claude Code and Codex on my Mac.",
     tags: ['Java', 'Fire OS', 'Claude', 'Agents'],
   },
   {
@@ -106,13 +106,13 @@ const PROJECTS: Project[] = [
     url: 'insanefit · in development',
     badge: 'i',
     live: false,
-    status: 'In Development · Not built yet',
+    status: 'In Development · Running on my iPhone',
     video: 'insanefit-demo',
     single: true,
     alt: 'insaneFit concept screens, marked as in development: a Today view with training, food and progress, logging a bench press set with a rest timer, adding a meal toward protein and calorie targets, sessions per week, and a 20-minute plan offered on a low-energy evening.',
     description:
-      'An iPhone app I am developing for training, food and progress, in one place. It is for people like me who train seriously and want a little help on the low-motivation days. In development and not built yet: these are concept screens, not the app as it will ship.',
-    tags: ['iPhone', 'Fitness', 'Health'],
+      'A private, offline fitness and food app for iPhone and Android that I am building on my own. Development builds run on my iPhone today: workout logging with supersets, drop sets and a rest timer, and food logging by typing, repeating a meal or taking a photo that is recognised on the phone itself. Data stays on the device in an encrypted database, with no account, no server and no analytics, and the code carries 4,600+ automated tests. Apple Health and an Apple Watch app are on the way. Not in the stores yet; the screens shown here are concept designs.',
+    tags: ['iPhone', 'Android', 'React', 'Capacitor', 'SQLCipher', 'On-device ML'],
   },
 ]
 
