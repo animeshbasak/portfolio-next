@@ -74,9 +74,9 @@ export default function Dossier() {
                 <span className={styles['asset-desc']}>Keeps the Mac awake for AI agents, lid closed, with a system monitor · v0.1 (Public, MIT)</span>
               </div>
               <div className={styles['asset-row']}>
-                <span className={styles['asset-name']}>Glass</span>
+                <span className={styles['asset-name']}>Lumen</span>
                 <span className={styles['asset-sep']}>·</span>
-                <span className={styles['asset-desc']}>Apple TV-style Fire TV home: search every app, a Claude assistant · v2.0 (In Daily Use)</span>
+                <span className={styles['asset-desc']}>Calm, ad-free Fire TV home: search every app, a Claude assistant (In Daily Use, early access)</span>
               </div>
               <div className={styles['asset-row']}>
                 <span className={styles['asset-name']}>PAARTH-TRADER</span>
@@ -91,7 +91,7 @@ export default function Dossier() {
               <div className={styles['asset-row']}>
                 <span className={styles['asset-name']}>insaneFit</span>
                 <span className={styles['asset-sep']}>·</span>
-                <span className={styles['asset-desc']}>iPhone app for training, food and progress (In Development, not built yet)</span>
+                <span className={styles['asset-desc']}>Private, offline fitness and food app (In Development, running on my iPhone)</span>
               </div>
             </div>
           </div>
