@@ -101,6 +101,20 @@ const PROJECTS: Project[] = [
     tags: ['Next.js', 'TypeScript', 'Résumé Import', 'Local-first'],
   },
   {
+    id: 'parchapedia',
+    name: <>Parcha<em>Pedia</em></>,
+    url: 'parchapedia · in development',
+    badge: 'प',
+    live: false,
+    status: 'In Development · Free · iOS and Android',
+    video: 'parchapedia-demo',
+    single: true,
+    alt: 'ParchaPedia demo with real app screens and sample data: choose English or Hindi, scan a paper from Today, confirm a medicine line read from a prescription, find a lab report in Records, and pick a city in Hospitals.',
+    description:
+      'A free, private app for keeping a family\'s medical papers on the phone: prescriptions, lab reports, scans, discharge summaries and bills. It reads printed papers on the phone itself and fills in medicines and dates, but nothing is saved until you confirm, and anything it is not sure of is left empty. It also keeps medicine reminders, a visit summary and an offline hospital finder built from CGHS lists for eight cities. Everything stays on the device in an encrypted database, with no account, no ads and no medical advice, in Hindi and English. In development, with 900+ automated tests; not in the stores yet.',
+    tags: ['React Native', 'Expo', 'TypeScript', 'SQLCipher', 'On-device OCR', 'Hindi'],
+  },
+  {
     id: 'insanefit',
     name: <>insane<em>Fit</em></>,
     url: 'insanefit · in development',
