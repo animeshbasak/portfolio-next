@@ -89,9 +89,9 @@ export default function Dossier() {
                 <span className={styles['asset-desc']}>Résumé to application, personal beta (Running Locally)</span>
               </div>
               <div className={styles['asset-row']}>
-                <span className={styles['asset-name']}>Pacekeeper</span>
+                <span className={styles['asset-name']}>Baaki</span>
                 <span className={styles['asset-sep']}>·</span>
-                <span className={styles['asset-desc']}>AI limit tracker and coach for coding agents, Mac first (In Development, Mac beta)</span>
+                <span className={styles['asset-desc']}>See when you'll hit your AI limit, and what to do before it · Mac menu-bar beta for Claude Code (In Development)</span>
               </div>
               <div className={styles['asset-row']}>
                 <span className={styles['asset-name']}>ParchaPedia</span>
