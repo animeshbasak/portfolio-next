@@ -25,7 +25,7 @@ type Project = {
 }
 
 // Each project shows a HyperFrames demo of its real UI (Trinetra's comes from its repo); insaneFit, in development and not built yet, shows concept screens marked as such.
-// Order: public or in daily use first, then working locally, then in development, then in production.
+// Order: public or in daily use first, then working locally, then in development.
 // Status lines are exact: "Public" only where the code is on GitHub (Paarth One is not, yet).
 const PROJECTS: Project[] = [
   {
@@ -71,21 +71,6 @@ const PROJECTS: Project[] = [
     description:
       "A calm, ad-free home screen for my Fire TV, built on the open-source dumbtv, which strips Amazon's ads and tracking without rooting. Lumen, formerly Glass, adds a frosted-glass home whose light follows the time of day, one search that looks inside every streaming app and opens Netflix, Prime Video or JioHotstar straight to the title, and Tonight, a genre wheel for picking what to watch. Picks learn what I watch, and that profile stays on the TV. An always-on Ambient screen shows the weather, air quality and crypto; my phone becomes the remote with a QR code and plays music from YouTube; and Paarth, a Claude assistant, finds a title from a description and opens it in the right app. From the remote it also sends tasks to Claude Code and Codex on my Mac.",
     tags: ['Java', 'Fire OS', 'Claude', 'Agents'],
-  },
-  {
-    id: 'insanemesh-clips',
-    name: <>InsaneMesh <em>Clips</em></>,
-    href: 'https://www.youtube.com/@insanemesh',
-    url: 'youtube.com/@insanemesh',
-    badge: '▶',
-    live: true,
-    status: 'Live · YouTube Shorts · Runs on my Mac',
-    video: 'insanemesh-clips-demo',
-    single: true,
-    alt: 'InsaneMesh Clips demo: the channel title card, the InsaneMesh HQ dashboard showing the research, create, edit and upload bots for the GTA 6 clipping track, the four pipeline steps from a live stream to a finished Short, and an agent judging each clip before it is posted.',
-    description:
-      'A GTA 6 Shorts channel run by a crew of agents on my Mac. A research bot finds moments in trending streams, a create bot picks the window and writes the hook, and an edit bot renders the Short with my own free, local renderer: it finds the facecam and stacks it over the gameplay, burns in word-by-word captions with faster-whisper, and bleeps swearing in English and Hindi. An upload bot posts it, pins a comment and feeds what got views back into the rules. InsaneMesh HQ, a live dashboard, shows every bot across all my tracks. Quality over volume: an agent judges each clip before it goes out.',
-    tags: ['Python', 'Agents', 'faster-whisper', 'ffmpeg', 'Claude'],
   },
   {
     id: 'paarth-trader',
@@ -171,20 +156,6 @@ const PROJECTS: Project[] = [
     description:
       'A private, offline fitness and food app for iPhone and Android that I am building on my own. A signed beta build runs on my iPhone today: workout logging with supersets, drop sets and a rest timer; food logging by typing, repeating a meal or taking a photo that is recognised on the phone itself; GPS runs with a Lock Screen Live Activity that survive the app being closed; reminders and alarms for the gym, meals, water and medicines; and a body figure that lights up the muscles you trained. Data stays on the device in an encrypted database, with no account, no server and no analytics, and the code carries 5,500+ automated tests. Not in the stores yet; the screens shown here are concept designs.',
     tags: ['iPhone', 'Android', 'React', 'Capacitor', 'SQLCipher', 'On-device ML'],
-  },
-  {
-    id: 'rahasya-katha',
-    name: <>Rahasya Katha <em>Kosh</em></>,
-    url: 'rahasya katha kosh · in production',
-    badge: 'र',
-    live: false,
-    status: 'In Production · Episode 1 · AI-generated',
-    video: 'rahasya-demo',
-    single: true,
-    alt: 'Rahasya Katha Kosh demo, AI-generated and marked in production: the series logo, cinematic stills of Shiva and Sati at Kailash, Kali and a yajna, an animated shot of Vishnu resting on Shesha from episode 1, and the seven-step agent pipeline that ends with my approval.',
-    description:
-      'A Hindi YouTube and Instagram series that tells rarely heard stories from Indian scripture, made with AI and a crew of agents. Each story moves through research, script, fact-check and a sensitivity review, then visuals, edit and packaging, and nothing is published without my approval. Every character has one locked face for the whole channel, every frame is approved as a still first, and only then is it animated with a motion-only prompt so the pose cannot drift. Where texts disagree, each one\'s answer is shown side by side. The first episode is in production.',
-    tags: ['AI Video', 'Agents', 'Python', 'ffmpeg', 'Hindi'],
   },
 ]
 
