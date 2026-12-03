@@ -25,7 +25,7 @@ type Project = {
 }
 
 // Each project shows a HyperFrames demo of its real UI (Trinetra's comes from its repo); insaneFit, in development and not built yet, shows concept screens marked as such.
-// Order: public or in daily use first, then working locally, then in development.
+// Order: public or in daily use first, then working locally, then in development, then in production.
 // Status lines are exact: "Public" only where the code is on GitHub (Paarth One is not, yet).
 const PROJECTS: Project[] = [
   {
@@ -73,6 +73,21 @@ const PROJECTS: Project[] = [
     tags: ['Java', 'Fire OS', 'Claude', 'Agents'],
   },
   {
+    id: 'insanemesh-clips',
+    name: <>InsaneMesh <em>Clips</em></>,
+    href: 'https://www.youtube.com/@insanemesh',
+    url: 'youtube.com/@insanemesh',
+    badge: '▶',
+    live: true,
+    status: 'Live · YouTube Shorts · Runs on my Mac',
+    video: 'insanemesh-clips-demo',
+    single: true,
+    alt: 'InsaneMesh Clips demo: the channel title card, the InsaneMesh HQ dashboard showing the research, create, edit and upload bots for the GTA 6 clipping track, the four pipeline steps from a live stream to a finished Short, and an agent judging each clip before it is posted.',
+    description:
+      'A GTA 6 Shorts channel run by a crew of agents on my Mac. A research bot finds moments in trending streams, a create bot picks the window and writes the hook, and an edit bot renders the Short with my own free, local renderer: it finds the facecam and stacks it over the gameplay, burns in word-by-word captions with faster-whisper, and bleeps swearing in English and Hindi. An upload bot posts it, pins a comment and feeds what got views back into the rules. InsaneMesh HQ, a live dashboard, shows every bot across all my tracks. Quality over volume: an agent judges each clip before it goes out.',
+    tags: ['Python', 'Agents', 'faster-whisper', 'ffmpeg', 'Claude'],
+  },
+  {
     id: 'paarth-trader',
     name: <>PAARTH-<em>TRADER</em></>,
     url: 'paarth-trader · in development',
@@ -101,6 +116,20 @@ const PROJECTS: Project[] = [
     tags: ['Next.js', 'TypeScript', 'Résumé Import', 'Local-first'],
   },
   {
+    id: 'pacekeeper',
+    name: <>Pace<em>keeper</em></>,
+    url: 'pacekeeper · in development',
+    badge: 'P',
+    live: false,
+    status: 'In Development · Mac beta · Concept screens',
+    video: 'pacekeeper-demo',
+    single: true,
+    alt: 'Pacekeeper concept design screens, marked as concept: the Mac menu bar panel showing which agent runs out first and when, the iPhone Now and Ahead screens with a run-out forecast for each agent, the Coach screen with copyable fixes, the Crew screen, and the mascot crew whose moods follow pace.',
+    description:
+      'Never hit your AI limit again. Pacekeeper shows how much limit each AI coding agent has left, which one runs out first and when, and a coach that spots wasteful habits in your own logs and hands you a prompt to copy. An original mascot crew, one per agent, changes mood with your pace. The first release is a free Mac menu bar beta for Claude Code, with a warning before you hit the limit; logs and prompts never leave the Mac. iPhone, Apple Watch, Android and Windows come later. In development; the screens shown are concept designs, and it is not affiliated with any AI provider.',
+    tags: ['SwiftUI', 'macOS', 'Kotlin', 'Supabase', 'Claude Code'],
+  },
+  {
     id: 'parchapedia',
     name: <>Parcha<em>Pedia</em></>,
     url: 'parchapedia · in development',
@@ -120,27 +149,42 @@ const PROJECTS: Project[] = [
     url: 'moolu · working name · in development',
     badge: 'M',
     live: false,
-    status: 'In Development · Concept screens · Working name',
+    status: 'Paused · Pre-beta build done · Working name',
     video: 'moolu-demo',
     single: true,
     alt: 'Moolu concept design screens, marked as concept: the welcome screen with its mascot, choosing how to bring in your numbers, the privacy promises, and the lock screen with the mascot asleep at night.',
     description:
-      'A private, offline debt-freedom coach for iOS and Android: track loans, credit cards and EMIs and get a plan to pay them off, with a mascot whose mood follows your money health. It reads a screenshot, a PDF statement or a spreadsheet on the phone itself, and you check every number before it is saved. No bank login, no SMS reading, no ads, no loan offers. Built with Expo, React Native and TypeScript on an encrypted on-device database, with a property-tested finance engine that follows India\'s card EMI rules, in English and Hindi, and 1,100+ automated tests. In development and not yet on a phone; the screens shown are concept designs and Moolu is a working name.',
+      'A private, offline debt-freedom coach for iOS and Android: track loans, credit cards and EMIs and get a plan to pay them off, with a mascot whose mood follows your money health. It reads a screenshot, a PDF statement or a spreadsheet on the phone itself, and you check every number before it is saved. No bank login, no SMS reading, no ads, no loan offers. Built with Expo, React Native and TypeScript on an encrypted on-device database, with a property-tested finance engine that follows India\'s card EMI rules, in English and Hindi, and 1,100+ automated tests. The pre-beta build is code-complete and paused while I finish insaneFit; it is not on a phone yet, the screens shown are concept designs and Moolu is a working name.',
     tags: ['React Native', 'Expo', 'TypeScript', 'SQLCipher', 'On-device OCR', 'Property tests'],
   },
   {
     id: 'insanefit',
     name: <>insane<em>Fit</em></>,
-    url: 'insanefit · in development',
+    href: 'https://insanefit.in',
+    url: 'insanefit.in',
     badge: 'i',
     live: false,
-    status: 'In Development · Running on my iPhone',
+    status: 'In Development · Beta build on my iPhone',
     video: 'insanefit-demo',
     single: true,
     alt: 'insaneFit concept screens, marked as in development: a Today view with training, food and progress, logging a bench press set with a rest timer, adding a meal toward protein and calorie targets, sessions per week, and a 20-minute plan offered on a low-energy evening.',
     description:
-      'A private, offline fitness and food app for iPhone and Android that I am building on my own. Development builds run on my iPhone today: workout logging with supersets, drop sets and a rest timer, and food logging by typing, repeating a meal or taking a photo that is recognised on the phone itself. Data stays on the device in an encrypted database, with no account, no server and no analytics, and the code carries 4,600+ automated tests. Apple Health and an Apple Watch app are on the way. Not in the stores yet; the screens shown here are concept designs.',
+      'A private, offline fitness and food app for iPhone and Android that I am building on my own. A signed beta build runs on my iPhone today: workout logging with supersets, drop sets and a rest timer; food logging by typing, repeating a meal or taking a photo that is recognised on the phone itself; GPS runs with a Lock Screen Live Activity that survive the app being closed; reminders and alarms for the gym, meals, water and medicines; and a body figure that lights up the muscles you trained. Data stays on the device in an encrypted database, with no account, no server and no analytics, and the code carries 5,500+ automated tests. Not in the stores yet; the screens shown here are concept designs.',
     tags: ['iPhone', 'Android', 'React', 'Capacitor', 'SQLCipher', 'On-device ML'],
+  },
+  {
+    id: 'rahasya-katha',
+    name: <>Rahasya Katha <em>Kosh</em></>,
+    url: 'rahasya katha kosh · in production',
+    badge: 'र',
+    live: false,
+    status: 'In Production · Episode 1 · AI-generated',
+    video: 'rahasya-demo',
+    single: true,
+    alt: 'Rahasya Katha Kosh demo, AI-generated and marked in production: the series logo, cinematic stills of Shiva and Sati at Kailash, Kali and a yajna, an animated shot of Vishnu resting on Shesha from episode 1, and the seven-step agent pipeline that ends with my approval.',
+    description:
+      'A Hindi YouTube and Instagram series that tells rarely heard stories from Indian scripture, made with AI and a crew of agents. Each story moves through research, script, fact-check and a sensitivity review, then visuals, edit and packaging, and nothing is published without my approval. Every character has one locked face for the whole channel, every frame is approved as a still first, and only then is it animated with a motion-only prompt so the pose cannot drift. Where texts disagree, each one\'s answer is shown side by side. The first episode is in production.',
+    tags: ['AI Video', 'Agents', 'Python', 'ffmpeg', 'Hindi'],
   },
 ]
 
