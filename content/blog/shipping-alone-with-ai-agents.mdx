@@ -1,0 +1,53 @@
+---
+title: "Shipping Alone with AI Agents: The Gates I Keep"
+slug: "shipping-alone-with-ai-agents"
+excerpt: "Agents made writing code the cheap part of my independent work. Deciding what is ready, true and safe to ship is still mine. Five checkpoints I use, and where they came from."
+category: "Engineering"
+date: "2026-12-03"
+featured: true
+tags: ["AI Agents", "Independent Products", "Testing", "Product Engineering", "Leadership"]
+---
+
+Since October I have been building several products on my own, alongside my day job: a private medical-records app, a debt-freedom coach, a fitness and food app, a Mac utility for AI coding limits, and the agent tooling that holds it together. Claude Code and a few other agents write most of the first drafts.
+
+That changed the shape of the work more than I expected. Producing code stopped being the slow part. Deciding what is actually ready became the whole job.
+
+## Where the habit comes from
+
+My first job was quality engineering: automating UI and API tests for a banking platform. Since then I have moved into frontend development and, now, leading frontend work across web and mobile. The thread that never left is a question QA teaches early: *how do you know?*
+
+Working with agents makes that question urgent again. An agent will report a task as done with complete confidence. Sometimes it is. So I put checkpoints in front of the things that matter, and I try to make each one cheap enough that I never skip it.
+
+## 1. A gate before any code
+
+No new product or major feature starts until a short pre-development checklist is signed off: what the first release includes and excludes, the privacy model, store and legal requirements, the name, and the order the work happens in.
+
+The name sounds like the least important item. It was not. My AI-limits app started as Headroom, until I found other trackers already using it. Pacekeeper came next, and a review turned up a similarly named tool. It is now **Baaki**, Hindi for "what's left", and a proper trademark search is still on the list before it goes public. Finding that in week one cost an afternoon. Finding it after launch would have cost a brand.
+
+## 2. A reviewer who didn't write it
+
+Before Baaki's first build, I gave the full plan to a different model and asked it to argue against the product, the architecture and the launch plan. Two rounds of that review changed the release more than any feature did.
+
+The beta shrank to one agent, one platform and one kind of finding, with copy-only actions. The review also caught a subtle data bug. Claude Code calls a status hook for many reasons, not only when the limit changes, so a fresh call proves a payload *arrived*, not that the numbers moved. Baaki now stores when a reading was received and when its values were actually observed, and only the second one drives the forecast. The same reviewer pushed me to remove one word from the pitch: never. A limit tracker cannot promise you will never hit a limit. It can only warn you earlier.
+
+## 3. Tests as the contract, and honesty about what they don't cover
+
+Every agent change goes through the same verification command before it can be committed. In practice that means thousands of automated tests across the apps. The finance engine in the debt coach is property-tested against India's card EMI rules, because an off-by-one rupee is the kind of bug a person notices.
+
+The more useful habit is the handoff table at the end of each agent run, with two columns: **verified**, and **not verified**. "Runs survive the app being killed: 11 tests" sits next to "not checked outdoors" and "not checked on a phone". A green suite is a claim about the code. It is not a claim about the experience, and writing the gap down keeps me from confusing the two.
+
+## 4. A human yes for anything that can't be undone
+
+My agents can read, draft, build and test. They do not publish, pay, push to a store or delete without my explicit approval, and the approval belongs to one action, not to a whole session.
+
+The same rule shows up inside the products. The medical-records app reads a prescription on the phone, but nothing is saved until the person confirms each line, and anything it is unsure about stays empty rather than guessed. When software moves faster than people can check it, the confirmation step is the product.
+
+## 5. Pausing is a decision too
+
+At the end of November the debt coach was code-complete for its pre-beta. I paused it anyway and moved everything to the fitness app, which was closer to real users. A paused project with a clear handoff note is in a better state than three projects each half-finished, and saying "paused" out loud is more honest than letting something quietly go stale.
+
+## What this means for leading a team
+
+None of these gates are about AI. They are the same things I care about when leading engineers: make the problem clear before the code, as I wrote in [HLD Before Keyboard](/blog/hld-before-keyboard); have someone who did not write the change review it; agree on what *verified* means; and keep a person accountable for anything irreversible.
+
+Agents just remove the delay that used to hide a missing step. When a draft takes minutes instead of days, the checkpoints are what is left of engineering judgment, and they are worth keeping sharp.
