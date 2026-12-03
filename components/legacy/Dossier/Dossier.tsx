@@ -79,11 +79,6 @@ export default function Dossier() {
                 <span className={styles['asset-desc']}>Calm, ad-free Fire TV home: search every app, a Claude assistant (In Daily Use, early access)</span>
               </div>
               <div className={styles['asset-row']}>
-                <span className={styles['asset-name']}>InsaneMesh Clips</span>
-                <span className={styles['asset-sep']}>·</span>
-                <span className={styles['asset-desc']}>GTA 6 Shorts channel run by local agents, with a free local renderer (Live on YouTube)</span>
-              </div>
-              <div className={styles['asset-row']}>
                 <span className={styles['asset-name']}>PAARTH-TRADER</span>
                 <span className={styles['asset-sep']}>·</span>
                 <span className={styles['asset-desc']}>Paper-trading desk of Claude skills with a go/no-go scorecard (In Development)</span>
@@ -112,11 +107,6 @@ export default function Dossier() {
                 <span className={styles['asset-name']}>insaneFit</span>
                 <span className={styles['asset-sep']}>·</span>
                 <span className={styles['asset-desc']}>Private, offline fitness, food and run app (In Development, beta build on my iPhone)</span>
-              </div>
-              <div className={styles['asset-row']}>
-                <span className={styles['asset-name']}>Rahasya Katha Kosh</span>
-                <span className={styles['asset-sep']}>·</span>
-                <span className={styles['asset-desc']}>AI-made Hindi series of rarely told scripture stories (In Production, episode 1)</span>
               </div>
             </div>
           </div>
