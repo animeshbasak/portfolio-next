@@ -60,7 +60,7 @@ const appExtra: Record<string, Extra> = {
   },
   glass: {
     title: 'Lumen: an ad-free Fire TV home screen', h1: 'Lumen, an ad-free home screen for Fire TV', category: 'MultimediaApplication', os: 'Fire OS',
-    description: 'A calm, ad-free Fire TV home screen built on the open-source dumbtv. One search looks inside every streaming app and opens the title directly.',
+    description: 'A calm, ad-free Fire TV home screen built on the open-source dumbtv. One search looks inside your streaming apps and opens the title directly.',
     faq: [['Does Lumen show ads?', 'No. It is a launcher with no ads: your apps, one search and what to watch tonight.'], ['Can I use it today?', 'It is in daily use on my own Fire TV and in early access.']],
   },
   lakshya: {

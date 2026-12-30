@@ -55,7 +55,7 @@ export const products = [
     did: ['Works in Claude Code, Cursor and Copilot.', 'The assistant plans, acts and checks its own work on my Mac.', 'Phone and Apple Watch apps talk to the same assistant. The assistant and apps are not public yet.'],
     tags: ['Python', 'Claude Code', 'Ollama', 'Voice', 'watchOS'] },
   { id: 'glass', name: 'Lumen', kind: 'Fire TV home', status: 'In daily use, early access', size: [1280, 720], c: '#f59e8b',
-    text: 'A calm, ad-free home screen for my Fire TV, built on the open-source dumbtv. One search looks inside every streaming app and opens the title directly.',
+    text: 'A calm, ad-free home screen for my Fire TV, built on the open-source dumbtv. One search looks inside my streaming apps and opens the title directly.',
     did: ['Tonight: a genre wheel for picking what to watch.', 'The phone becomes the remote with a QR code.', 'A Claude assistant finds a title from a description.'],
     tags: ['Java', 'Fire OS', 'Claude'] },
   { id: 'lakshya', name: 'Lakshya Hub', kind: 'Job search', status: 'Personal beta', size: [1280, 720], c: '#93c5fd',
