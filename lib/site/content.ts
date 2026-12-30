@@ -26,11 +26,12 @@ const appExtra: Record<string, Extra> = {
   moolu: {
     title: 'Moolu: know what is left till payday, in development', h1: 'Moolu, a money app that starts from payday', category: 'FinanceApplication', os: 'iOS, Android',
     description: 'A personal finance app that reads bank statements and screenshots on the phone, then shows what is really left till payday. In development.',
-    faq: [['How does Moolu read my statements?', 'It reads PDF statements and screenshots on the phone, and asks you before saving anything.'], ['Can I use it today?', 'Not yet. It is in development, Moolu is a working name, and today it runs on my own iPhone.']],
+    faq: [['How does Moolu read my statements?', 'It reads PDF statements and screenshots on the phone, and asks you before saving anything.'], ['Can I use it today?', 'Not yet. It is in development and coming to iPhone and Android. You can ask for a place in the beta on moolu.animeshbasak.com.']],
   },
   parchapedia: {
     title: 'ParchaPedia: family medical papers app, in development', h1: 'ParchaPedia, a home for a family’s medical papers', category: 'HealthApplication', os: 'iOS, Android',
     description: 'A free phone app, in development, that reads a family’s medical papers on the phone and files them by person, kind and doctor.',
+    faq: [['Can I use it today?', 'Not yet. It is still being tested, so do not rely on it for real medicines or records. The website, parchapedia.animeshbasak.com, shows how it works, in English and Hindi.'], ['Does it give medical advice?', 'No. It shows what is printed on the paper. For what it means, ask your doctor.']],
   },
   baaki: {
     title: 'Baaki: a Claude Code usage limit tracker for Mac', h1: 'Baaki, a usage limit tracker for Claude Code', category: 'DeveloperApplication', os: 'macOS',

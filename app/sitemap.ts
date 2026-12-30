@@ -3,7 +3,7 @@ import { SITE } from '../lib/site/config'
 import { products, work } from '../lib/site/content'
 import { getPublicPosts } from '../lib/portfolio/public-blog'
 export const dynamic = 'force-static'
-const UPDATED = '2026-12-30'
+const UPDATED = '2026-12-31'
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...['', '/about', '/work', '/apps', '/blog', '/contact', ...work.map((w) => w.path), ...products.map((p) => p.path)].map((p) => ({ url: `${SITE}${p}`, lastModified: UPDATED })),
