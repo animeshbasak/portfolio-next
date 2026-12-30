@@ -235,7 +235,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-open
 
 // ---------- scroll ----------
 const film = $('#film'), pin = $('#pin'), run = () => filmH - vh; let vw = 1, vh = 1, filmH = 1, filmTop = 0, headH = 0, fresh = true, seenX = -1, seenCar = -1, goal = 0, now = 0, last = 0, live = 0
-const plain = matchMedia('(max-width:540px) and (max-height:330px)') // zoomed in so far that film.html shows only the words
+const plain = matchMedia('(max-width:540px) and (max-height:330px), (min-height:2800px)') // film.html shows only the words: zoomed in very far, or a search engine's very tall window
 const read = () => { goal = plain.matches ? 0 : clamp((scrollY - filmTop) / run()) * FULL }, STOPS = [0, 3.7, 5, 9, 12.2, 14.6, 19.1, 23.7, 27.7, HOLD, 33.3, LEN]
 function go(x) { scrollTo({ top: filmTop + run() * unwarp(x) / FULL + 1, behavior: 'instant' }); read(); now = goal }
 // The clips are 1280 wide, so a canvas sharper than this shows nothing more and only costs time. All sizes are read here, once, not in every frame.

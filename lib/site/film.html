@@ -109,6 +109,8 @@ dialog::backdrop{background:rgba(0,0,0,.62);backdrop-filter:blur(7px)}dialog[ope
 #c{opacity:0;transition:opacity .5s}.live #c{opacity:1}
 .sc.first{opacity:1;visibility:visible}
 @media(max-aspect-ratio:1/1){#poster{left:50%;width:294.12vw;top:45.5%}}
+/* a window thousands of pixels tall, such as Google's page renderer: the film's length follows the window, so here the opening picture and all the words stand alone */
+@media(min-height:2800px){#film,#pin{height:900px!important}#pin{position:relative}#pin>:not(.first):not(picture),#still{display:none!important}#poster{width:max(100vw,1600px);top:50%}.sc.first{bottom:80px!important;opacity:1!important;visibility:visible!important;transform:none!important}}
 #hint .go2{display:none}html:not(.live) #hint .go1,html:not(.live) #hint i{display:none}html:not(.live) #hint .go2{display:inline}
 .past #bar{background:var(--bg)}
 #d header{position:sticky;top:0;z-index:2;background:var(--panel);margin-inline:-6px;padding:10px 6px 8px}
