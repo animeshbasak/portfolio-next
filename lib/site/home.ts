@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { FILM, HOME_DESCRIPTION, HOME_TITLE, NAME, SITE, WHATSAPP, EMAIL, graph, person, personRef, website } from './config'
 import { products, work } from './content'
+import { filmScript } from './film-script'
 import { getPublicPosts } from '../portfolio/public-blog'
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
@@ -9,8 +10,11 @@ const years = (d: string) => d.replace(/[A-Z][a-z]{2} /g, '').replace('2021 to 2
 const bar = (p: (typeof products)[number]) => (p.link ? p.link[1].replace(/^https:\/\/(www\.)?/, '') : p.status)
 const row = (href: string, a: string, b: string) => `<li><a href="${href}"><b>${esc(a)}</b> <span>${esc(b)}</span></a></li>`
 
+// the film gets longer with every product, the same sum as in film.js
+const LONG = (42.4 + products.length * 0.9) / 42.4
+
 /** The home page is plain HTML plus the film script. No framework code is sent to the browser. */
-export function homeHtml() {
+export async function homeHtml() {
   const image = `${SITE}${FILM}/og/home.jpg`
   const head = `<title>${esc(HOME_TITLE)}</title>
 <meta name="description" content="${esc(HOME_DESCRIPTION)}">
@@ -34,6 +38,6 @@ export function homeHtml() {
 <h3>Writing</h3><ul role="list">${getPublicPosts().map((p) => `<li><a style="display:block" href="/blog/${p.slug}"><b>${esc(p.title)}</b></a></li>`).join('')}</ul><p><a href="/blog">All writing</a></p>
 <h3>Say hey</h3><p><a href="${WHATSAPP}">WhatsApp me</a>, write to <a href="mailto:${EMAIL}">${EMAIL}</a>, or <a href="/resume.pdf">open my résumé</a>.</p>
 <p class="small">About the film: the figure of me, the rooms and the close-ups are AI-generated clips that I directed and edited. The glasses on their own are rendered in Blender. The app screens are real, with sample data. The gym logging screen is redrawn with my own numbers.</p>`
-  const fill: Record<string, string> = { HEAD: head, WORK: list, CARDS: cards, TEXT: text, ANALYTICS: process.env.VERCEL ? '<script defer src="/_vercel/insights/script.js"></script>' : '' }
+  const fill: Record<string, string> = { VH: String(3900 * LONG), LVH: String(4100 * LONG), SCRIPT: (await filmScript()).url, HEAD: head, WORK: list, CARDS: cards, TEXT: text, ANALYTICS: process.env.VERCEL ? '<script defer src="/_vercel/insights/script.js"></script>' : '' }
   return fs.readFileSync(path.join(process.cwd(), 'lib/site/film.html'), 'utf8').replace(/\{\{([A-Z]+)\}\}/g, (_, k) => fill[k] ?? '')
 }

@@ -19,7 +19,7 @@ html{scroll-padding-top:72px}
 
 #bar{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px clamp(16px,3.4vw,48px);background:linear-gradient(color-mix(in srgb,var(--bg) 82%,transparent),color-mix(in srgb,var(--bg) 72%,transparent) 56%,transparent)}
 #bar b{font-weight:650;font-size:18px}#bar div{display:flex;margin-left:auto}#still{flex:0 1 44px;min-width:24px;height:44px;display:grid;place-items:center;color:var(--ink-2)}#still[hidden]{display:none}#still:hover{color:var(--ink)}#still svg{width:12px;height:12px;fill:currentColor}#still .go,.still #still .no{display:none}.still #still .go{display:block}.still #hint i{animation:none}#bar a{text-decoration:none;padding:12px clamp(8px,1.2vw,15px);font-size:15px;color:var(--ink-2)}#bar a:hover{color:var(--ink)}
-#film{position:relative;height:3900vh;height:4100lvh}
+#film{position:relative;height:{{VH}}vh;height:{{LVH}}lvh}
 #pin{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;overflow:clip;background:var(--bg)}
 #c,#me{position:absolute;inset:0;width:100%;height:100%;display:block;filter:contrast(1.13) brightness(1.05)}
 #shade{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 93%,transparent),color-mix(in srgb,var(--bg) 66%,transparent) 30%,transparent 58%)}
@@ -110,6 +110,10 @@ dialog::backdrop{background:rgba(0,0,0,.62);backdrop-filter:blur(7px)}dialog[ope
 .sc.first{opacity:1;visibility:visible}
 @media(max-aspect-ratio:1/1){#poster{left:50%;width:294.12vw;top:45.5%}}
 #hint .go2{display:none}html:not(.live) #hint .go1,html:not(.live) #hint i{display:none}html:not(.live) #hint .go2{display:inline}
+.past #bar{background:var(--bg)}
+#d header{position:sticky;top:0;z-index:2;background:var(--panel);margin-inline:-6px;padding:10px 6px 8px}
+@media(max-aspect-ratio:1/1){#poster{-webkit-mask:linear-gradient(transparent,#000 14%,#000 78%,transparent);mask:linear-gradient(transparent,#000 14%,#000 78%,transparent)}}
+@media(max-aspect-ratio:1/1) and (max-height:620px){#phone{width:min(150px,24vh);border-radius:24px;top:56%}}
 /* after the film: the same story as plain text */
 #text{scroll-margin-top:-72px;outline:0;position:relative;z-index:4;background:var(--bg);padding:clamp(60px,9vw,120px) clamp(18px,5vw,84px) 60px}#text>*{max-width:1080px}
 #text h2{font-size:clamp(30px,4vw,54px);line-height:1.05;letter-spacing:-.03em;font-weight:620;text-wrap:balance}#text h3{font-size:clamp(23px,2.4vw,30px);letter-spacing:-.02em;font-weight:620;margin:clamp(44px,6vw,72px) 0 12px}
@@ -143,5 +147,5 @@ dialog::backdrop{background:rgba(0,0,0,.62);backdrop-filter:blur(7px)}dialog[ope
 </div></div>
 <section id="text" aria-labelledby="th" tabindex="-1">{{TEXT}}</section></main>
 <dialog id="dlg" aria-labelledby="dt"><div id="d"></div></dialog>
-<script type="module" src="/film/1/film.js"></script>{{ANALYTICS}}
+<script type="module" src="{{SCRIPT}}"></script>{{ANALYTICS}}
 </body></html>

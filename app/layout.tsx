@@ -20,6 +20,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={geist.variable}>
       <body>
         {children}
+        {/* the film adds panel addresses to the history: going back to one of them from here must load that page */}
+        <script dangerouslySetInnerHTML={{ __html: "(p=>addEventListener('popstate',()=>{if(location.pathname!==p)location.reload()}))(location.pathname)" }} />
         {process.env.VERCEL ? <script defer src="/_vercel/insights/script.js" /> : null}
       </body>
     </html>

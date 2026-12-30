@@ -16,7 +16,7 @@ export default function ContactForm() {
     } catch { setSay('It did not send. Please use the email or WhatsApp button above.') }
     setBusy(false)
   }
-  return <form onSubmit={send}>
+  return <form method="post" onSubmit={send}>
     <p className="meta">Please fill in all four fields.</p>
     <label>Your name<input name="name" required maxLength={120} autoComplete="name" /></label>
     <label>Your email<input name="email" type="email" required maxLength={254} autoComplete="email" /></label>
