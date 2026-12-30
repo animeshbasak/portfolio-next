@@ -21,7 +21,7 @@ export function homeHtml() {
 <meta property="og:title" content="${esc(HOME_TITLE)}"><meta property="og:description" content="${esc(HOME_DESCRIPTION)}">
 <meta property="og:image" content="${image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Animesh Basak, Lead Frontend Engineer, Delhi NCR">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@animeshsbasak">
-<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-icon.svg">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-icon.png">
 <script type="application/ld+json">${graph(person, website, { '@type': 'WebPage', '@id': `${SITE}/#page`, url: SITE, name: HOME_TITLE, description: HOME_DESCRIPTION, about: personRef, isPartOf: { '@id': `${SITE}/#website` }, primaryImageOfPage: image })}</script>`
   const cards = products.map((p) => `<a class="appcard" href="${p.path}" data-open="${p.id}"><b>${esc(p.name)}</b><span>${esc(p.kind)}</span><i>${esc(bar(p))}</i><div><img data-src="${FILM}/media/${p.id}.webp" alt="" width="1280" height="720"></div></a>`).join('')
   const list = work.map((w) => `<a href="${w.path}" data-open="${w.id}"><b>${esc(w.name)}</b><span>${years(w.dates)}</span></a>`).join('')
