@@ -1,28 +1,22 @@
 'use client'
-import { useState, type FormEvent } from 'react'
+import { type FormEvent } from 'react'
+import { EMAIL, WHATSAPP } from '../../lib/site/config'
 const KINDS = ['Full-time role', 'Contract or freelance', 'Collaboration', 'Just saying hi']
+
+/** Opens the visitor's own email app or WhatsApp with the message written. Nothing is sent or stored by this site. */
 export default function ContactForm() {
-  const [say, setSay] = useState(''), [busy, setBusy] = useState(false)
-  async function send(e: FormEvent<HTMLFormElement>) {
+  function open(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    if (busy) return
-    const form = e.currentTarget
-    setBusy(true); setSay('Sending')
-    try {
-      const r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) })
-      if (r.status === 400) { setSay('It did not send. Please check your name, email and message.'); setBusy(false); return }
-      if (!r.ok) throw Error()
-      form.reset(); setSay('Sent. I will reply by email.')
-    } catch { setSay('It did not send. Please use the email or WhatsApp button above.') }
-    setBusy(false)
+    const d = new FormData(e.currentTarget), v = (k: string) => String(d.get(k) ?? '').trim()
+    const by = (e.nativeEvent as SubmitEvent).submitter?.getAttribute('value'), text = `Hi Animesh,\n\n${v('message')}\n\n${v('name')}`
+    if (by === 'whatsapp') window.open(`${WHATSAPP}?text=${encodeURIComponent(`${v('about')}\n\n${text}`)}`, '_blank', 'noopener')
+    else location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`${v('about')}, from ${v('name')}`)}&body=${encodeURIComponent(text)}`
   }
-  return <form method="post" onSubmit={send}>
-    <p className="meta">Please fill in all four fields.</p>
-    <label>Your name<input name="name" required maxLength={120} autoComplete="name" /></label>
-    <label>Your email<input name="email" type="email" required maxLength={254} autoComplete="email" /></label>
-    <label>What is it about?<select name="opportunityType" required defaultValue={KINDS[0]}>{KINDS.map((k) => <option key={k}>{k}</option>)}</select></label>
-    <label>Message<textarea name="message" required maxLength={5000} /></label>
-    <button className="btn" aria-disabled={busy}>Send</button>
-    <p className="say" role="status">{say}</p>
+  return <form onSubmit={open}>
+    <p className="meta">This opens your email or WhatsApp with the message ready. You press send there.</p>
+    <label>Your name<input name="name" required maxLength={120} autoComplete="name" pattern=".*\S.*" title="Your name" /></label>
+    <label>What is it about?<select name="about" defaultValue={KINDS[0]}>{KINDS.map((k) => <option key={k}>{k}</option>)}</select></label>
+    <label>Message<textarea name="message" required maxLength={1500} /></label>
+    <div className="btns" style={{ marginTop: 0 }}><button className="btn" value="email">Open in email</button><button className="btn o" value="whatsapp">Open in WhatsApp</button></div>
   </form>
 }
