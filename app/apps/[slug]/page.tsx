@@ -22,6 +22,7 @@ export default async function Page({ params }: P) {
     <p className="lead">{p.text}</p>
     {p.link || p.repo ? <div className="btns">{p.link ? <a className="btn" href={p.link[1]}>{p.link[0]}</a> : null}{p.repo && p.repo !== p.link?.[1] ? <a className="btn o" href={p.repo}>Source on GitHub</a> : null}</div> : null}
     <video className="film" src={`${FILM}/media/${p.id}.mp4`} poster={`${FILM}/media/${p.id}.webp`} width={1280} height={720} muted loop playsInline controls preload="none" aria-label={`${p.name} demo, no sound`} />
+    <details className="shows"><summary>What the film shows, in words</summary><p>{p.shows}</p></details>
     <h2>What it does</h2>
     <List items={p.did} />
     {p.more?.map((m) => <section key={m.h}><h2>{m.h}</h2>{m.p ? <p>{m.p}</p> : null}{m.list ? <List items={m.list} /> : null}{m.code ? <pre tabIndex={0} role="group" aria-label="Command"><code>{m.code}</code></pre> : null}</section>)}
