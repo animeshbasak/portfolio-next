@@ -1,126 +1,34 @@
-import type { Metadata } from 'next'
-import { archivo, imFell, fragmentMono, folioDisplay, folioBody, folioMono } from './fonts'
-import CursorWrapper from '@components/Cursor/CursorWrapper'
-import './globals.css'
-import {THEME_BOOTSTRAP} from '../lib/personal/theme'
+import type { Metadata, Viewport } from 'next'
+import localFont from 'next/font/local'
+import { FILM, HOME_DESCRIPTION, HOME_TITLE, NAME, SITE } from '../lib/site/config'
+import './site.css'
 
-const SITE_URL = 'https://animeshbasak.com'
-const TITLE =
-  'Animesh Basak | Lead Frontend Engineer, New Delhi'
-const DESCRIPTION =
-  'Animesh Basak, Lead Frontend Engineer in Delhi NCR. 8 years on React, TypeScript and React Native at Airtel, MakeMyTrip and Paytm. Open to lead frontend roles.'
-
+const geist = localFont({ src: './_fonts/geist.woff2', weight: '100 900', variable: '--geist', display: 'swap' })
+export const viewport: Viewport = { themeColor: '#08090a', colorScheme: 'dark' }
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: {
-    canonical: SITE_URL,
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    type: 'website',
-    url: SITE_URL,
-    siteName: 'Animesh Basak',
-    locale: 'en_IN',
-  },
-  authors: [{name: 'Animesh Basak', url: SITE_URL}],
-  creator: 'Animesh Basak',
-  keywords: ['Animesh Basak', 'Lead Frontend Engineer', 'React', 'TypeScript', 'React Native', 'BFF', 'Delhi NCR', 'Airtel Digital'],
-  twitter: {
-    card: 'summary_large_image',
-    creator: '@animeshsbasak',
-    title: TITLE,
-    description: DESCRIPTION,
-  },
+  metadataBase: new URL(SITE),
+  title: { default: HOME_TITLE, template: `%s | ${NAME}` },
+  description: HOME_DESCRIPTION,
+  authors: [{ name: NAME, url: SITE }],
+  creator: NAME,
+  openGraph: { siteName: NAME, locale: 'en_IN', type: 'website', images: [{ url: `${FILM}/og/home.jpg`, width: 1200, height: 630, alt: 'Animesh Basak, Lead Frontend Engineer, Delhi NCR' }] },
+  twitter: { card: 'summary_large_image', creator: '@animeshsbasak' },
 }
+const NAV = [['/work', 'Work'], ['/apps', 'Apps'], ['/blog', 'Writing'], ['/about', 'About'], ['/contact', 'Contact']] as const
 
-const PERSON_ID = `${SITE_URL}/#person`
-const personSchema = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Person',
-      '@id': PERSON_ID,
-      name: 'Animesh Basak',
-      jobTitle: 'Lead Frontend Engineer',
-      description:
-        'Lead Frontend Engineer with 8 years on consumer products at Airtel Digital, MakeMyTrip and Paytm. Builds React, TypeScript and React Native front ends and the BFF layer behind them.',
-      url: SITE_URL,
-      image: `${SITE_URL}/opengraph-image`,
-      email: 'mailto:animeshsbasak@gmail.com',
-      worksFor: {'@type': 'Organization', name: 'Airtel Digital'},
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'New Delhi',
-        addressRegion: 'Delhi NCR',
-        addressCountry: 'IN',
-      },
-      knowsAbout: [
-        'React',
-        'TypeScript',
-        'React Native',
-        'Next.js',
-        'Backend for Frontend (BFF)',
-        'Frontend architecture',
-        'Micro-frontends',
-        'AI-assisted software delivery',
-      ],
-      sameAs: [
-        'https://www.linkedin.com/in/animeshbasak/',
-        'https://github.com/animeshbasak',
-        'https://x.com/animeshsbasak',
-      ],
-    },
-    {
-      '@type': 'ProfilePage',
-      '@id': `${SITE_URL}/#profilepage`,
-      url: SITE_URL,
-      name: TITLE,
-      mainEntity: {'@id': PERSON_ID},
-    },
-    {
-      '@type': 'WebSite',
-      '@id': `${SITE_URL}/#website`,
-      url: SITE_URL,
-      name: 'Animesh Basak',
-      author: {'@id': PERSON_ID},
-    },
-  ],
-}
-
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      data-scroll-behavior="smooth"
-      className={`${archivo.variable} ${imFell.variable} ${fragmentMono.variable} ${folioDisplay.variable} ${folioBody.variable} ${folioMono.variable}`}
-    >
+    <html lang="en" className={geist.variable}>
       <body>
-        <script dangerouslySetInnerHTML={{__html:THEME_BOOTSTRAP}} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
-        />
-        {/* restore saved accent before paint to avoid a color flash */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "try{var a=localStorage.getItem('v6-accent');if(a&&/^#[0-9A-Fa-f]{6}$/.test(a))document.documentElement.style.setProperty('--acc',a)}catch(e){}",
-          }}
-        />
-        <CursorWrapper />
-        {children}
+        <a className="skip" href="#main">Skip to content</a>
+        {/* plain links: the home page is a film without React, so every step is a normal page load */}
+        <header className="bar">
+          <a className="home" href="/">Animesh<span>&nbsp;Basak</span></a>
+          <nav aria-label="Main">{NAV.map(([href, label]) => <a key={href} href={href}>{label}</a>)}</nav>
+        </header>
+        <main id="main">{children}</main>
+        <footer><div><p>Animesh Basak, Lead Frontend Engineer, New Delhi.</p><a href="https://www.linkedin.com/in/animeshbasak">LinkedIn</a><a href="https://github.com/animeshbasak">GitHub</a><a href="/resume.pdf">Résumé</a><a href="/">Watch the film</a></div></footer>
+        {process.env.VERCEL ? <script defer src="/_vercel/insights/script.js" /> : null}
       </body>
     </html>
   )
