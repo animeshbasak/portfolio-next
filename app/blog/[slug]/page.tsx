@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 }
 const parts = {
   a: ({ href = '', children }: ComponentProps<'a'>) => <a href={href}>{children}</a>,
-  pre: (props: ComponentProps<'pre'>) => <pre tabIndex={0} {...props} />,
+  pre: (props: ComponentProps<'pre'>) => <pre tabIndex={0} role="group" aria-label="Code" {...props} />,
   Callout: ({ children }: { children: ReactNode }) => <aside>{children}</aside>,
   PullQuote: ({ children, attr }: { children: ReactNode; attr?: string }) => <blockquote>{children}{attr ? <cite>{attr}</cite> : null}</blockquote>,
 }

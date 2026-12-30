@@ -87,7 +87,7 @@ function curve(P, x, c = 1) { const n = P.length - 1; if (x <= P[0][0]) return P
   const D = j => (P[j + 1][c] - P[j][c]) / (P[j + 1][0] - P[j][0]), M = j => { if (j === 0) return D(0); if (j === n) return D(n - 1); const a = D(j - 1), b = D(j); return a * b <= 0 ? 0 : 2 * a * b / (a + b) }
   const h = P[i + 1][0] - P[i][0], t = (x - P[i][0]) / h, t2 = t * t, t3 = t2 * t; return (2 * t3 - 3 * t2 + 1) * P[i][c] + (t3 - 2 * t2 + t) * h * M(i) + (3 * t2 - 2 * t3) * P[i + 1][c] + (t3 - t2) * h * M(i + 1) }
 const names = Object.keys(REEL); let px = 0, aim = 0, said = 1
-addEventListener('pointermove', e => { aim = e.clientX / innerWidth * 2 - 1 }, { passive: true })
+if (!calm) addEventListener('pointermove', e => { aim = e.clientX / innerWidth * 2 - 1 }, { passive: true })
 function scene(x, t) { want = []; manRect = null; const o = { z: curve(RIG, x, 1), ox: curve(RIG, x, 2) * (tall ? 0 : W), v: curve(RIG, x, 3), oy: tall ? (curve(RIG, x, 4) + .075 * (1 - said)) * H : ss(37.8, 39.1, x) * H * .06 }; if (tall) o.z = 1
   let r = null, ink = 0; const wipe = () => { g.fillStyle = look.bg; g.fillRect(0, 0, W, H) }; wipe()
   names.forEach((n, j) => { const P = REEL[n], a = P[0][0], b = REEL[names[j + 1]]?.[0][0] ?? LEN + 1
@@ -116,7 +116,7 @@ const PUSH = [[0, 0], [.26, 17], [.36, 23], [.66, 45], [.74, 49], [1, 59]].map((
 const FLY = [28.74, HOLD - .04]; let car = 0 // 0 = first product, 1.5 = halfway between the second and the third
 const place2 = (c = car) => Math.min(products.length - 1, Math.floor(c) + half(at(.37, .67, c % 1))) // the cards move only while the hand crosses
 const sweep = x => x !== HOLD || car >= products.length - 1 ? 0 : curve(PUSH, car % 1)
-const title = $('#build'), count = $('#count'), deck = $('#deck'), me = $('#me'), mg = me.getContext('2d')
+const title = $('#build'), count = $('#count'), tellBox = $('#tell'), deck = $('#deck'), me = $('#me'), mg = me.getContext('2d')
 const cards = [...deck.children]
 // where he stands: k goes from the film's own framing (0) to below the cards (1)
 const stand = x => { const k = half(at(FLY[0], FLY[1], x)) * (1 - half(at(29.24, 29.62, x))); return { k, free: k > .001 ? 1 : 0, oy: k * H * (tall ? .21 : innerHeight < 480 ? .27 : .26), ...(tall && k ? { v: lerp(.56, .6, k) } : {}) } }
@@ -124,8 +124,12 @@ let plate = null; { const i = new Image(); i.src = B + 's/wallplate.webp'; i.dec
 function dimWall(k) { if (k <= 0) return; g.globalAlpha = .5 * k; g.fillStyle = look.bg; g.fillRect(0, 0, W, H); g.globalAlpha = 1 } // the code steps back a little so the cards lead
 let playing = null, settle = 0
 function quiet() { playing?.remove(); playing = null; settle = 0 }
+// a screen reader hears the app in the middle once the carousel has rested on it, not on every step of the scroll
+let telling = 0
+function tell(i) { const s = i < 0 ? '' : `${i + 1} of ${products.length}. Tap a card to open it.`; if (count.textContent === s) return; count.textContent = s; clearTimeout(telling); tellBox.textContent = ''
+  if (i >= 0) telling = setTimeout(() => { if (!deck.contains(document.activeElement)) tellBox.textContent = `${products[i].name}, ${i + 1} of ${products.length}` }, 900) }
 function carousel(x, t) { const seen = ss(27.15, 27.5, x) * (1 - ss(29.3, 29.6, x)); if (x > 18 && cards[0].querySelector('[data-src]')) cards.forEach(c => { const i = c.querySelector('img'); i.src = i.dataset.src; delete i.dataset.src })
-  deck.style.visibility = seen > .01 ? 'visible' : 'hidden'; deck.style.opacity = seen; if (seen <= .01) { quiet(); me.style.visibility = 'hidden'; count.style.opacity = 0; return }
+  deck.style.visibility = seen > .01 ? 'visible' : 'hidden'; deck.style.opacity = seen; if (seen <= .01) { quiet(); me.style.visibility = 'hidden'; show(count, 0); tell(-1); return }
   const w = deck.clientWidth, h = innerHeight, low = h < 480, fly = calm ? +(x >= HOLD - .1) : half(at(FLY[0], FLY[1], x)) * (1 - half(at(29.24, 29.62, x))), at1 = calm ? Math.round(place2()) : place2()
   // thumbnail wall: three in a row, beside him on a computer, below him on a phone
   const rows = Math.ceil(products.length / 3), gx = tall ? 18 : clamp(w * .05, 18, 84), gap = tall ? 10 : low ? 12 : 16, cap = low ? 20 : 46, head = title.offsetHeight, top0 = low ? 46 : 78, fit = ((h - (tall ? 0 : top0 + head + 14) - 14) / rows - cap - 6) * 16 / 9
@@ -138,7 +142,7 @@ function carousel(x, t) { const seen = ss(27.15, 27.5, x) * (1 - ss(29.3, 29.6, 
   // the card in the middle plays its film once the visitor stops on it
   const mid = Math.round(at1), on = fly > .98 && Math.abs(at1 - mid) < .04 && !calm && !net.saveData && !dlg.open ? mid : -1
   if (playing && playing.dataset.i != on) quiet(); if (on >= 0 && !playing) { settle ||= t; if (t - settle > .55) { const v = document.createElement('video'); Object.assign(v, { muted: true, loop: true, playsInline: true, src: `${B}media/${products[on].id}.mp4` }); v.dataset.i = on; v.setAttribute('aria-hidden', 'true'); v.addEventListener('playing', () => v.classList.add('on')); cards[on].querySelector('img').after(v); v.play().catch(() => {}); playing = v } } else if (on < 0) settle = 0
-  count.textContent = `${mid + 1} of ${products.length}. Tap a card to open it.`; count.style.opacity = at(.9, 1, fly); front(x, fly) }
+  const seenCount = at(.9, 1, fly); show(count, seenCount); tell(seenCount > .02 ? mid : -1); front(x, fly) }
 // he is drawn a second time above the cards: the same frame, with the bright screen made see-through
 // the clip holds him on its left half and his outline on its right half
 const cut = document.createElement('canvas'), src = document.createElement('canvas'), cx1 = src.getContext('2d', { willReadFrequently: true }), cx2 = cut.getContext('2d'), CW = HAND ? 960 : 1280, CH = CW * 9 / 16; src.width = CW; src.height = cut.height = CH; cut.width = CW / 2; let cutOf = null, manRect = null
@@ -155,7 +159,7 @@ phone.innerHTML = app(false)
 const show = (e, o) => { e.style.opacity = o; e.style.visibility = o > .02 ? 'visible' : 'hidden' }
 function words(x, t) { let dark = 0, any = 0
   for (const [e, a, b, c, d] of caps) { const o = a < 0 ? 1 - ss(c, d, x) : ss(a, b, x) * (1 - ss(c, d, x)); show(e, o); any = Math.max(any, o); e.style.transform = calm ? '' : `translateY(${(1 - o) * (x < (b + c) / 2 ? 26 : -26)}px)`; if (!e.classList.contains('mid')) dark = Math.max(dark, o * (a >= 0 && (e === title || e.querySelector('.list,.btn')) ? 1 : .62)) }
-  said = any; $('#shade').style.opacity = dark; $('#hint').style.opacity = 1 - ss(.1, .5, x)
+  said = any; $('#shade').style.opacity = dark; show($('#hint'), 1 - ss(.1, .5, x))
   const p = ss(17.95, 18.4, x) * (1 - ss(19.6, 19.9, x)), go4 = at(18.35, 19.2, x) * 4.99, n = Math.floor(go4); show(phone, p); phone.style.transform = tall ? `translate(-50%,calc(-50% - 17vh + ${(1 - p) * 60}px))` : `translateY(calc(-50% + ${(1 - p) * 120}px)) rotate(${lerp(9, -2, p)}deg)`
   $$('#phone .set').forEach((e, i) => e.classList.toggle('on', i < n)); const s = Math.round(180 * (1 - go4 % 1)); $('#rest').textContent = n > 3 ? '220 kg' : `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`; $('#next').textContent = n > 3 ? 'Max PR' : `Next: ${sets[n]} kg`
   const c = ss(32.5, 32.8, x) * (1 - ss(33.8, 34.05, x)); show(camBox, c); if (c > 0) { const f = frame('spin', .04 + .04 * Math.sin(t * .7), 1); if (f) cg.drawImage(f[0], 256, 0, 768, 480, 0, 0, 320, 200) } }
@@ -181,42 +185,50 @@ function software(at0) { const x = at0 - 1.3, vis = x > 8.6 && x < 12.4; soft.st
     e.style.transform = `translate3d(${ax}px,${ay}px,${lerp(-1500, 0, arrive)}px) rotateX(${5 * k}deg) scale(${1 - (tall ? .02 : .06) * k}) rotateY(${-52 * k}deg) translateZ(${(front ? 1.5 : n) * gap * k}px) ${front && zoom ? `scale(${S})` : ''}` }) }
 
 // ---------- panels ----------
-const dlg = $('#dlg'), box = $('#d'), head = (n, m) => `<header><div><h2 id="dt">${n}</h2></div><button id="x" aria-label="Close">×</button></header>${m ? `<p class="meta">${m}</p>` : ''}`
+const homeTitle = document.title, dlg = $('#dlg'), box = $('#d'), head = (n, m) => `<header role="none"><div><h2 id="dt" tabindex="-1">${n}</h2></div><button id="x" aria-label="Close" autofocus>×</button></header>${m ? `<p class="meta">${m}</p>` : ''}`
 const li = a => `<ul>${a.map(s => `<li>${s}</li>`).join('')}</ul>`, tags = a => `<div class="tags">${a.map(s => `<span>${s}</span>`).join('')}</div>`
 // addresses: each panel has the address of the full page with the same content, so a shared or reloaded link opens that page
 const SLUG = { mmt: 'makemytrip', glass: 'lumen', lakshya: 'lakshya-hub' }, addr = id => '/' + (work.some(w => w.id === id) ? 'work/' : products.some(p => p.id === id) ? 'apps/' : '') + (SLUG[id] || id)
 function visit(id, swap) { const d = history.state?.d || 0; history[swap && d ? 'replaceState' : 'pushState']({ p: id, d: swap && d ? d : d + 1 }, '', addr(id)); open(id) }
 addEventListener('popstate', () => { const p = history.state?.p; p ? open(p) : dlg.open && dlg.close() })
 function route() { const h = location.hash, x = { '#work': 23.7, '#apps': 27.7, '#contact': LEN }[h]; if (x) go(x); else if (/^#(apps|work|about)\b/.test(h)) location.replace(h.slice(1).replace(/^/, '/')) }
-const flow = f => f ? `<ol class="flow" aria-label="${f.name}">${f.steps.map(s => `<li>${s}</li>`).join('')}<li class="ends">${f.ends.map(e => `<span>${e}</span>`).join('')}</li></ol>` : ''
+const flow = f => f ? `<ol class="flow" role="list" aria-label="${f.name}">${f.steps.map(s => `<li>${s}</li>`).join('')}<li class="ends">${f.ends.map((e, i) => `<span>${i ? '' : '<i class="vh">Then one of these: </i>'}${e}${i < f.ends.length - 1 ? '<i class="vh">, or </i>' : ''}</span>`).join('')}</li></ol>` : ''
 const cases = w => w.cases ? `<h3>Selected work</h3>${w.cases.map(c => `<article class="case"><h4>${c.name}</h4><p class="meta">${c.status}</p><p>${c.why}</p>${flow(c.flow)}${c.did ? li(c.did) : ''}<p>${c.now}</p></article>`).join('')}` : ''
 function open(id) { const w = work.find(w => w.id === id), p = products.find(p => p.id === id), set = w ? work : products, i = set.indexOf(w || p);
   if (w) box.innerHTML = head(w.name, `${w.role}, ${w.dates}`) + `<p class="lead">${w.line}</p><p>${w.text}</p>${cases(w)}<h3>${w.cases ? 'Also' : 'What I did there'}</h3>${li(w.did)}${tags(w.tags)}`
-  else if (p) box.innerHTML = head(p.name, p.status) + `<p class="lead">${p.text}</p>` + (`<video src="${B}media/${id}.mp4" poster="${B}media/${id}.webp" ${p.size ? `width="${p.size[0]}" height="${p.size[1]}"` : ''} muted loop playsinline controls ${calm ? '' : 'autoplay'} aria-label="${p.name} demo"></video>`) + `<h3>What it does</h3>${li(p.did)}${tags(p.tags)}` + (p.link ? `<a class="btn" href="${p.link[1]}">${p.link[0]}</a>` : '')
+  else if (p) box.innerHTML = head(p.name, p.status) + `<p class="lead">${p.text}</p>` + (`<video src="${B}media/${id}.mp4" poster="${B}media/${id}.webp" ${p.size ? `width="${p.size[0]}" height="${p.size[1]}"` : ''} muted loop playsinline controls ${calm || still ? '' : 'autoplay'} aria-label="${p.name} demo, no sound"></video>`) + `<h3>What it does</h3>${li(p.did)}${tags(p.tags)}` + (p.link ? `<a class="btn" href="${p.link[1]}">${p.link[0]}</a>` : '')
   else box.innerHTML = head('Everything about me') + `<p class="lead">Lead Engineer at Airtel Digital, frontend first, building AI products of my own. Based in New Delhi, in engineering since 2018.</p><a class="btn" href="/resume.pdf">Open résumé</a><a class="btn o" href="https://www.linkedin.com/in/animeshbasak">LinkedIn</a><h3>Work</h3>${work.map(w => `<button class="go" data-open="${w.id}">${w.name}<span>${w.role}, ${w.dates}</span></button>`).join('')}<h3>Products</h3>${products.map(p => `<button class="go" data-open="${p.id}">${p.name}<span>${p.kind}. ${p.status}</span></button>`).join('')}<h3>How I build my products</h3><p>I run each one as a full project: idea, requirements, architecture, design, build, test, release. The decisions at every stage are mine. AI is the tool I build with.</p><h3>What I work with</h3>${skills.map(([a, b]) => `<p style="margin:8px 0"><b>${a}</b><br>${b}</p>`).join('')}<h3>Writing</h3>${writing.map(([a, b]) => `<a class="go" href="/blog/${b}">${a}</a>`).join('')}<h3>Education</h3><p>B.Tech in Computer Science and Engineering, Inderprastha Engineering College, Delhi NCR, 2014 to 2018.</p><h3>Elsewhere</h3><a class="go" href="https://github.com/animeshbasak">GitHub</a><a class="go" href="https://x.com/animeshsbasak">X</a><a class="go" href="https://www.youtube.com/@animeshbasak">YouTube</a><p>animeshsbasak@gmail.com</p><p class="meta" style="margin-top:26px;font-size:15px">About this film: the figure of me, the rooms and the close-ups are AI-generated clips. Every shot of the glasses on their own is rendered in Blender. The app screens are real, with sample data. The logging screen is redrawn with my own deadlift numbers.</p>`
-  if (w || p) box.innerHTML += `<div class="pn"><button data-swap data-open="${set[(i + set.length - 1) % set.length].id}">← ${set[(i + set.length - 1) % set.length].name}</button><button data-swap data-open="${set[(i + 1) % set.length].id}">${set[(i + 1) % set.length].name} →</button></div>`
-  if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; document.documentElement.style.overflow = 'hidden' }
-dlg.addEventListener('close', () => { if (dlg.open) return; document.documentElement.style.overflow = ''; box.innerHTML = ''; const d = history.state?.d; if (d) history.go(-d) })
-document.addEventListener('click', e => { const b = e.target.closest('[data-open],[data-go],#x'); if (e.target === dlg || b?.id === 'x') return dlg.close(); if (!b || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); if (b.dataset.open) visit(b.dataset.open, 'swap' in b.dataset); else go({ work: 23.7, build: 27.7, contact: LEN }[b.dataset.go]) })
+  if (w || p) { const near = (n, a, z, say) => { const o = set[(i + n + set.length) % set.length]; return `<button data-swap data-open="${o.id}" aria-label="${say}: ${o.name}">${a}${o.name}${z}</button>` }; box.innerHTML += `<div class="pn">${near(-1, '← ', '', 'Previous')}${near(1, '', ' →', 'Next')}</div>` }
+  document.title = `${(w || p)?.name || 'Everything about me'} | Animesh Basak`
+  if (dlg.open) $('#dt').focus({ preventScroll: true }); else dlg.showModal(); dlg.scrollTop = 0; document.documentElement.style.overflow = 'hidden' }
+dlg.addEventListener('close', () => { if (dlg.open) return; document.title = homeTitle; document.documentElement.style.overflow = ''; box.innerHTML = ''; const d = history.state?.d; if (d) history.go(-d) })
+document.addEventListener('click', e => { const b = e.target.closest('[data-open],[data-go],#x'); if (e.target === dlg || b?.id === 'x') return dlg.close(); if (!b || e.metaKey || e.ctrlKey || e.shiftKey || b.dataset.go && plain.matches) return; e.preventDefault(); if (b.dataset.open) visit(b.dataset.open, 'swap' in b.dataset)
+  else { go({ work: 23.7, build: 27.7, contact: LEN }[b.dataset.go]); requestAnimationFrame(() => requestAnimationFrame(() => $(`#${b.dataset.go} h2`).focus({ preventScroll: true }))) } }) // the next Tab goes into the scene, and a screen reader says where it is
 
 // ---------- scroll ----------
 const film = $('#film'), run = () => film.offsetHeight - $('#pin').clientHeight; let goal = 0, now = 0, last = 0, live = 0
-const read = () => { goal = clamp((scrollY - film.offsetTop) / run()) * FULL }, STOPS = [0, 3.7, 5, 9, 12.2, 14.6, 19.1, 23.7, 27.7, HOLD, 33.3, LEN]
+const plain = matchMedia('(max-width:540px) and (max-height:330px)') // zoomed in so far that film.html shows only the words
+const read = () => { goal = plain.matches ? 0 : clamp((scrollY - film.offsetTop) / run()) * FULL }, STOPS = [0, 3.7, 5, 9, 12.2, 14.6, 19.1, 23.7, 27.7, HOLD, 33.3, LEN]
 function go(x) { scrollTo({ top: film.offsetTop + run() * unwarp(x) / FULL + 1, behavior: 'instant' }); read(); now = goal }
 function size() { const p = $('#pin'); D = fixed ? 1 : Math.min(devicePixelRatio || 1, 2); W = cv.width = Math.round(p.clientWidth * D); H = cv.height = Math.round(p.clientHeight * D); tall = W / H < 1; g.imageSmoothingQuality = 'high' }
 size(); read(); now = goal; addEventListener('resize', () => { size(); read() }); addEventListener('scroll', read, { passive: true })
-function tick(ms) { requestAnimationFrame(tick); if (document.hidden || dlg.open && !busy.size && last && ms - last < 250 || scrollY > film.offsetTop + film.offsetHeight) return; const dt = Math.min(.05, (ms - last) / 1000); last = ms; now = Math.abs(goal - now) < .0004 ? goal : now + (goal - now) * (1 - Math.exp(-dt * 6.6)); car = turnAt(calm ? goal : now); const at0 = warp(goal), x = calm ? STOPS.reduce((a, b) => Math.abs(b - at0) < Math.abs(a - at0) ? b : a) : warp(now); scene(x, ms / 1000); words(x, ms / 1000); software(x); carousel(x, ms / 1000); decode(); if (!live && near('open', 0)) { live = 1; document.documentElement.classList.add('live') } }
+// everything that moves without scrolling runs on this clock, so one button (and reduced motion) can stop it
+let still = false, stillAt = 0, lost = 0; const clock = ms => calm ? 3 : still ? stillAt : ms / 1000 - lost, stillBtn = $('#still')
+stillBtn.addEventListener('click', () => { const s = performance.now() / 1000; still ? lost = s - stillAt : stillAt = s - lost; still = !still; document.documentElement.classList.toggle('still', still); stillBtn.title = still ? 'Play motion' : 'Pause motion'; stillBtn.setAttribute('aria-label', stillBtn.title); still ? playing?.pause() : playing?.play().catch(() => {}) })
+function tick(ms) { requestAnimationFrame(tick); if (document.hidden || plain.matches || dlg.open && !busy.size && last && ms - last < 250 || scrollY > film.offsetTop + film.offsetHeight) return; const dt = Math.min(.05, (ms - last) / 1000); last = ms; now = Math.abs(goal - now) < .0004 ? goal : now + (goal - now) * (1 - Math.exp(-dt * 6.6)); car = turnAt(calm ? goal : now); const at0 = warp(goal), x = calm ? STOPS.reduce((a, b) => Math.abs(b - at0) < Math.abs(a - at0) ? b : a) : warp(now); scene(x, clock(ms)); words(x, clock(ms)); software(x); carousel(x, clock(ms)); decode(); if (!live && near('open', 0)) { live = 1; document.documentElement.classList.add('live') } }
 
 // ---------- moving through the apps without scrolling: arrow keys, a sideways swipe, or Tab ----------
 const inDeck = () => { const x = warp(goal); return x === HOLD && !dlg.open }, toCard = (i, smooth = true) => scrollTo({ top: film.offsetTop + run() * (U0 + clamp(i, 0, products.length - 1) * STEP + .01) / FULL, behavior: smooth && !calm ? 'smooth' : 'instant' }), nowCard = () => Math.round(place2(turnAt(goal)))
-addEventListener('keydown', e => { if (!inDeck() || !/^Arrow(Left|Right)$/.test(e.key)) return; e.preventDefault(); toCard(nowCard() + (e.key === 'ArrowRight' ? 1 : -1)) })
+addEventListener('keydown', e => { if (!inDeck() || !/^Arrow(Left|Right)$/.test(e.key) || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); const i = clamp(nowCard() + (e.key === 'ArrowRight' ? 1 : -1), 0, products.length - 1); deck.contains(document.activeElement) ? cards[i].focus({ preventScroll: true }) : toCard(i) })
 // never stop half way: when scrolling ends between two cards, finish the push
 let rest = 0, held = false; addEventListener('touchstart', () => { held = true; clearTimeout(rest) }, { passive: true }); addEventListener('touchend', () => { held = false; settleSoon() }, { passive: true }); addEventListener('scroll', () => settleSoon(), { passive: true })
 function settleSoon() { clearTimeout(rest); rest = setTimeout(() => { const c = turnAt(goal), f = c % 1; if (!held && !fixed && inDeck() && c < products.length - 1 && f > .04 && f < .97) toCard(nowCard()) }, 240) }
 let tx = 0, ty = 0; const pin = $('#pin')
 pin.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY }, { passive: true })
 pin.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; if (inDeck() && Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.6) toCard(nowCard() + (dx > 0 ? 1 : -1)) }, { passive: true })
-deck.addEventListener('focusin', e => { const i = cards.indexOf(e.target.closest('.appcard')); if (i >= 0 && e.target.matches(':focus-visible') && warp(goal) >= HOLD - .1) toCard(i, false) })
+deck.addEventListener('focusin', e => { const i = cards.indexOf(e.target.closest('.appcard')), x = warp(goal); if (i < 0 || !e.target.matches(':focus-visible')) return; if (x > 28.4) toCard(i, false); else if (x < 27.5) go(27.7) })
+// a link reached with Tab while its scene is only passing by or fading: go to the middle of that scene, so focus is never on something faint or about to go
+for (const [e, a, b, c] of [...caps, [camBox, 0, 32.8, 33.8]]) e.addEventListener('focusin', v => { const x = warp(goal); if (v.target.matches(':focus-visible') && (x < b || x > c)) go(a < 0 ? 0 : Math.min(LEN, (b + c) / 2)) })
 
 // ---------- waking up ----------
 onLoad = () => { $('#pct').textContent = Math.round(Math.min(1, (clips.get('open')?.chunks.length || blobs.size) / SEQ.open) * 100) + '%' }
@@ -231,7 +243,7 @@ async function start() { // video first; if this browser cannot decode it, use t
   const wish = new URLSearchParams(location.search).get('frames')
   if ('VideoDecoder' in window && wish !== 'pictures') { try { video = true; await stream('open'); const c = clips.get('open'), ok = await VideoDecoder.isConfigSupported({ codec: c.codec, codedWidth: 1280, codedHeight: 720, ...(c.desc ? { description: c.desc } : {}) }); if (!ok.supported) throw 0; Object.assign(SEQ, FULL_RATE) } catch { video = false; clips.clear() } }
   if (!video) await retry(() => pull('open')); window.mode = video ? 'video' : 'pictures' }
-;(async () => { await start(); onLoad = () => {}; requestAnimationFrame(tick); window.awake = true
+;(async () => { await start(); onLoad = () => {}; requestAnimationFrame(tick); window.awake = true; stillBtn.hidden = calm
   for (const n of names) if (n !== 'open') fetch(`${B}s/${n}.webp`).then(r => r.ok ? r.blob() : Promise.reject()).then(createImageBitmap).then(b => stills.set(n, b)).catch(() => {})
   route(); await feed()
   window.ready = true })()

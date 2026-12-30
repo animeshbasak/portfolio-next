@@ -9,12 +9,16 @@
 html,body{background:var(--bg);color:var(--ink)}
 body{font:17px/1.5 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+html{scroll-padding-top:72px}
 :focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:6px}
+/* a dark edge on both sides of the ring, so it shows on bright frames too */
+#bar :focus-visible,.list a:focus-visible,.appcard:focus-visible,#cam a:focus-visible{box-shadow:0 0 0 7px var(--bg)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 
-#bar{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px clamp(16px,3.4vw,48px);background:linear-gradient(color-mix(in srgb,var(--bg) 82%,transparent),transparent)}
-#bar b{font-weight:650;font-size:18px}#bar div{display:flex}#bar a{text-decoration:none;padding:12px clamp(8px,1.2vw,15px);font-size:15px;color:var(--ink-2)}#bar a:hover{color:var(--ink)}
+#bar{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px clamp(16px,3.4vw,48px);background:linear-gradient(color-mix(in srgb,var(--bg) 82%,transparent),color-mix(in srgb,var(--bg) 72%,transparent) 56%,transparent)}
+#bar b{font-weight:650;font-size:18px}#bar div{display:flex;margin-left:auto}#still{flex:0 1 44px;min-width:24px;height:44px;display:grid;place-items:center;color:var(--ink-2)}#still[hidden]{display:none}#still:hover{color:var(--ink)}#still svg{width:12px;height:12px;fill:currentColor}#still .go,.still #still .no{display:none}.still #still .go{display:block}.still #hint i{animation:none}#bar a{text-decoration:none;padding:12px clamp(8px,1.2vw,15px);font-size:15px;color:var(--ink-2)}#bar a:hover{color:var(--ink)}
 #film{position:relative;height:3900vh;height:4100lvh}
 #pin{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;overflow:clip;background:var(--bg)}
 #c,#me{position:absolute;inset:0;width:100%;height:100%;display:block;filter:contrast(1.13) brightness(1.05)}
@@ -23,6 +27,8 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 .sc h1{font-size:clamp(50px,7vw,108px);line-height:.92;letter-spacing:-.045em;font-weight:650;margin-bottom:16px}
 .sc h2{font-size:clamp(36px,4.4vw,66px);line-height:1;letter-spacing:-.035em;font-weight:620;margin-bottom:12px}
 .sc>p{color:var(--ink-2);max-width:29em}
+/* the page keeps its one h1 for screen readers after the first scene has faded out */
+.sc h1{visibility:visible}.sc[style*=hidden] h1{pointer-events:none}
 .r{left:auto;right:clamp(18px,5vw,84px)}.sc.mid{left:0;right:0;width:100%;text-align:center;bottom:calc(100lvh - 100svh + 14vh)}
 .btn{display:inline-flex;align-items:center;min-height:48px;margin:16px 8px 0 0;padding:0 20px;border-radius:99px;text-decoration:none;font-weight:600;font-size:16px;background:var(--sig);color:var(--sig-ink)}
 .btn.o{background:color-mix(in srgb,var(--bg) 55%,transparent);color:var(--ink);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 34%,transparent)}.btn:hover{filter:brightness(1.12)}
@@ -35,10 +41,10 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 .appcard i{display:block;font-style:normal;height:calc(26px*var(--f,0));line-height:26px;opacity:var(--f,0);overflow:hidden;padding-left:52px;font-size:12.5px;color:var(--dim);white-space:nowrap;border-radius:12px 12px 0 0;background:radial-gradient(circle at 16px 13px,#5d6366 4px,transparent 4.6px),radial-gradient(circle at 29px 13px,#5d6366 4px,transparent 4.6px),radial-gradient(circle at 42px 13px,#5d6366 4px,transparent 4.6px),#1c2022}
 .appcard div{position:relative}.appcard img,.appcard video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#15181a;border-radius:calc(10px*(1 - var(--f,0))) calc(10px*(1 - var(--f,0))) 12px 12px;box-shadow:0 0 0 1px var(--line),0 calc(26px*var(--n,0)) calc(70px*var(--n,0)) rgba(0,0,0,.6)}
 .appcard video{position:absolute;inset:0;opacity:0;transition:opacity .5s;box-shadow:none}.appcard video.on{opacity:1}
-.appcard b{display:block;font-size:calc(16px + 10px*var(--n,0));font-weight:620;letter-spacing:-.015em;line-height:1.2}.appcard span{display:block;font-size:calc(13.5px + 2px*var(--n,0));color:var(--ink-2);line-height:1.3;margin-bottom:8px}.appcard b,.appcard span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appcard b{display:block;font-size:calc(16px + 10px*var(--n,0));font-weight:620;letter-spacing:-.015em;line-height:1.2}.appcard span{display:block;font-size:calc(13.5px + 2px*var(--n,0));color:var(--ink-2);line-height:1.3;margin-bottom:8px}.appcard b,.appcard span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.appcard b,.appcard span,#build h2,#build p{text-shadow:0 0 3px var(--bg),0 0 7px var(--bg)}
 #contact{width:min(560px,40vw)}.more{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:8px}.more>*{padding:12px 0;font-size:16px;text-underline-offset:4px;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--ink) 40%,transparent)}
 #build{width:min(720px,49vw)}#work{width:min(420px,30vw)}
-#hint{position:absolute;right:clamp(18px,5vw,84px);bottom:calc(100lvh - 100svh + 26px);font-size:15px;color:var(--ink-2);text-align:center;white-space:nowrap}
+#hint{position:absolute;right:clamp(18px,5vw,84px);bottom:calc(100lvh - 100svh + 26px);font-size:15px;color:var(--ink-2);text-align:center;white-space:nowrap;pointer-events:none}
 #hint i{display:block;width:1px;height:26px;margin:8px auto 0;background:linear-gradient(var(--ink),transparent);animation:drip 1.8s infinite}@keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 #phone{position:absolute;right:17vw;top:51%;width:min(300px,38vh);aspect-ratio:300/630;border-radius:44px;background:#0d0f0c;box-shadow:0 0 0 2px #3f4143,0 0 0 9px #0a0908,0 0 0 10px #54575a,0 40px 90px rgba(0,0,0,.75),0 0 90px rgba(0,0,0,.5);opacity:0;visibility:hidden;container-type:inline-size;overflow:hidden}
 .ui{container-type:inline-size;overflow:hidden;background:#111518;color:#eef1f2}.ui .in{padding:12cqw 5.5cqw 0;font-size:4.2cqw;line-height:1.35}
@@ -57,21 +63,28 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 #stack .l-comp i{position:absolute;left:5.5cqw;right:5.5cqw;border:.6cqw solid rgba(241,238,232,.6);border-radius:3cqw;font:500 4.6cqw/1 ui-monospace,Menlo,monospace;color:var(--ink);padding:2.6cqw 3cqw;font-style:normal}
 #cam{position:absolute;right:clamp(18px,5vw,84px);top:88px;width:clamp(120px,17vw,230px);opacity:0;visibility:hidden}
 #cam canvas{display:block;width:100%;aspect-ratio:16/10;height:auto;border-radius:12px;box-shadow:0 0 0 1px var(--line);filter:grayscale(1) contrast(1.1)}#cam p{white-space:nowrap;display:flex;gap:8px;align-items:center;margin-top:10px;font-size:15px}#cam p::before{content:"LIVE";background:#d62b2b;color:#fff8f4;font-weight:700;font-size:13px;padding:2px 8px;border-radius:5px}
+#cam a{position:relative;padding:2px 8px;border-radius:5px;background:color-mix(in srgb,var(--bg) 78%,transparent)}#cam a::after{content:"";position:absolute;inset:-9px 0}
 @media(max-aspect-ratio:1/1){
 #shade{background:linear-gradient(0deg,color-mix(in srgb,var(--bg) 96%,transparent) 26%,color-mix(in srgb,var(--bg) 62%,transparent) 50%,transparent 68%)}
 .sc,.r{left:18px;right:18px;bottom:82px;width:auto!important}.sc.mid{left:0;right:0;bottom:19vh!important}.sc>p{font-size:16px}
 .list b{font-size:18px}.list a{padding:9px 2px}
 #phone{right:auto;left:50%;width:min(220px,25vh);border-radius:32px}#fly img{border-radius:12px}#cam{top:70px;right:18px;width:128px}.appcard b{font-size:calc(14.5px + 11px*var(--n,0))}.appcard span{font-size:calc(12.5px + 3px*var(--n,0))}#bar b span{display:none}.btn{padding:0 16px;min-height:46px;margin:12px 6px 0 0}#hint{right:0;left:0;bottom:calc(100lvh - 100svh + 14px)}.sc{bottom:calc(100lvh - 100svh + 72px)!important}#work,#contact{bottom:calc(100lvh - 100svh + 24px)!important}.sc[data-in^="-1"]{bottom:calc(100lvh - 100svh + 88px)!important}#bar a{padding:12px 7px;font-size:14px}}
+@media(max-width:360px) and (max-aspect-ratio:1/1){#bar{gap:2px;padding-right:12px}#bar a{padding:12px 5px}}
 @media(max-height:640px) and (min-aspect-ratio:1/1){.list a{padding:6px 2px;min-height:0}}
 /* a phone held sideways: about 325px tall, so everything gets smaller and the lists use the full height */
 @media(max-height:480px) and (min-aspect-ratio:1/1){
-#bar{padding:2px max(20px,env(safe-area-inset-left))}#bar b{font-size:16px}#bar a{min-height:44px;padding:0 12px;font-size:14px}
+#bar{padding:2px max(20px,env(safe-area-inset-left))}#bar b{font-size:16px}#bar a{display:flex;align-items:center;min-height:44px;padding:0 12px;font-size:14px}
 .sc{left:max(20px,env(safe-area-inset-left));bottom:calc(100lvh - 100svh + 22px)}.sc h1{font-size:clamp(36px,13vh,52px);margin-bottom:8px}.sc h2{font-size:clamp(26px,9.4vh,36px);margin-bottom:6px}.sc>p{font-size:15px;line-height:1.4}
 #work>p,#build>p{display:none}#work,#contact{bottom:calc(100lvh - 100svh + 10px)}#work{width:33vw}#contact{width:44vw}
 .list{margin-top:4px}.list a{padding:0 2px;height:clamp(37px,13vh,46px);align-items:center;align-content:center}.list b{font-size:16px}.list span{font-size:13px}
 .btn{min-height:44px;margin:10px 5px 0 0;padding:0 12px;font-size:13.5px}.more{margin-top:0;gap:0 13px}.more>*{padding:11px 0;font-size:13.5px}
 .appcard b{font-size:calc(12px + 8px*var(--n,0))}.appcard span{max-height:calc(20px*var(--f,0));font-size:13px;margin-bottom:calc(3px + 4px*var(--f,0))}
 #phone{width:36vh;top:57%;border-radius:20px}#cam{top:52px;width:17vh;min-width:110px;right:64px}#hint{bottom:calc(100lvh - 100svh + 8px);font-size:13px}#hint i{display:none}
+}
+/* zoomed in to about 300% or more: there is no room for the film, so the first words and the text section stand alone */
+@media(max-width:540px) and (max-height:330px){
+#film{height:auto!important}#pin{position:static;height:auto;padding:64px 18px 0}#pin>:not(.first){display:none!important}#still,#bar b span{display:none}
+#bar{position:absolute;padding:2px 18px}#bar a{padding:0 6px}.sc.first{position:static;width:auto!important;opacity:1!important;visibility:visible!important;transform:none!important}
 }
 
 
@@ -87,7 +100,7 @@ dialog::backdrop{background:rgba(0,0,0,.62);backdrop-filter:blur(7px)}dialog[ope
 #d .go{display:block;width:100%;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);transition:padding .2s}#d .go:hover{padding-left:10px}#d .go span{color:var(--dim);font-size:15px;display:block}
 .case{margin:0 0 26px;padding-top:16px;border-top:1px solid var(--line)}#d h4{font-size:21px;font-weight:620;letter-spacing:-.015em}.case p{margin:6px 0}
 .flow{list-style:none;padding:0!important;margin:16px 0!important}#d .flow li{position:relative;margin:0 0 22px;padding:11px 14px;border-radius:10px;background:color-mix(in srgb,var(--ink) 7%,transparent)}#d .flow li:not(:last-child)::after{content:"";position:absolute;left:22px;top:100%;width:1px;height:22px;background:color-mix(in srgb,var(--ink) 45%,transparent)}
-#d .flow .ends{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0;background:none;margin:0}.flow .ends span{padding:11px 12px;border-radius:10px;font-size:15px;line-height:1.35;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 32%,transparent)}
+#d .flow .ends{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0;background:none;margin:0}.flow .ends>span{padding:11px 12px;border-radius:10px;font-size:15px;line-height:1.35;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 32%,transparent)}
 .pn{display:flex;justify-content:space-between;gap:10px;margin-top:34px;padding-top:12px;border-top:1px solid var(--line)}.pn button{padding:12px 0;font-weight:600}
 
 .skip{position:fixed;left:12px;top:-70px;z-index:30;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:8px}.skip:focus{top:12px}
@@ -98,17 +111,17 @@ dialog::backdrop{background:rgba(0,0,0,.62);backdrop-filter:blur(7px)}dialog[ope
 @media(max-aspect-ratio:1/1){#poster{left:50%;width:294.12vw;top:45.5%}}
 #hint .go2{display:none}html:not(.live) #hint .go1,html:not(.live) #hint i{display:none}html:not(.live) #hint .go2{display:inline}
 /* after the film: the same story as plain text */
-#text{position:relative;z-index:4;background:var(--bg);padding:clamp(60px,9vw,120px) clamp(18px,5vw,84px) 60px}#text>*{max-width:1080px}
+#text{scroll-margin-top:-72px;outline:0;position:relative;z-index:4;background:var(--bg);padding:clamp(60px,9vw,120px) clamp(18px,5vw,84px) 60px}#text>*{max-width:1080px}
 #text h2{font-size:clamp(30px,4vw,54px);line-height:1.05;letter-spacing:-.03em;font-weight:620;text-wrap:balance}#text h3{font-size:clamp(23px,2.4vw,30px);letter-spacing:-.02em;font-weight:620;margin:clamp(44px,6vw,72px) 0 12px}
-#text p{color:var(--ink-2);max-width:66ch;margin-top:16px;line-height:1.6}#text a{text-underline-offset:4px}
+#text p{color:var(--ink-2);max-width:66ch;margin-top:16px;line-height:1.6}#text a{text-underline-offset:4px}#text p>a:only-child{padding-block:10px}
 #text ul{list-style:none;padding:0;margin:0;border-bottom:1px solid var(--line)}#text li{border-top:1px solid var(--line)}#text li a{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:2px 24px;align-items:baseline;padding:15px 2px;text-decoration:none}#text li b{font-size:20px;font-weight:600;letter-spacing:-.01em}#text li span{color:var(--ink-2)}#text li a:hover b{text-decoration:underline;text-decoration-thickness:1px}
 #text .small{color:var(--dim);font-size:15px;margin-top:48px}
 @media(max-width:640px){#text li a{grid-template-columns:1fr}}</style>
 <noscript><style>#film{height:100vh!important}#hint{display:none}.sc:not(.first),#deck,#phone,#cam{display:none}</style></noscript>
 </head><body>
 <a class="skip" href="#text">Skip the film, read it as text</a>
-<nav id="bar" aria-label="Main"><b>Animesh<span> Basak</span></b><div><a href="/work" data-go="work">Work</a><a href="/apps" data-go="build">Apps</a><a href="/about" data-open="about">About</a><a href="/contact" data-go="contact">Contact</a></div></nav>
-<main id="film"><div id="pin">
+<nav id="bar" aria-label="Main"><b>Animesh<span> Basak</span></b><button id="still" type="button" aria-label="Pause motion" title="Pause motion" hidden><svg class="no" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 0h3v12H1zM8 0h3v12H8z"/></svg><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 0l10 6-10 6z"/></svg></button><div><a href="/work" data-go="work">Work</a><a href="/apps" data-go="build">Apps</a><a href="/about" data-open="about">About</a><a href="/contact" data-go="contact">Contact</a></div></nav>
+<main><div id="film"><div id="pin">
 <picture><source media="(max-aspect-ratio:1/1)" srcset="/film/1/s/poster-phone.webp"><img id="poster" src="/film/1/s/poster.webp" alt="" width="1280" height="720" fetchpriority="high"></picture>
 <canvas id="c" role="img" aria-label="Film that moves with your scroll: a backlit man puts on smart glasses and goes through his day"></canvas><div id="shade"></div>
 <section class="sc first" data-in="-1,-1,0.32,0.7"><h1>Animesh Basak</h1><p>Lead Engineer at Airtel Digital, frontend first. I lead a squad on the Airtel Thanks app, used by 150M+ people a month. After work I build my own AI products.</p><a class="btn" href="/work" data-go="work">See my work</a><a class="btn o" href="/resume.pdf">Résumé</a></section>
@@ -118,17 +131,17 @@ dialog::backdrop{background:rgba(0,0,0,.62);backdrop-filter:blur(7px)}dialog[ope
 <section class="sc" data-in="11.6,11.85,12.55,12.75"><h2>What I build</h2><p>Apps and websites, from the screen you tap down to the data behind it.</p></section>
 <section class="sc" data-in="14,14.25,14.9,15.15"><h2>Train</h2><p>Pull. Hold. Drop.</p></section>
 <section class="sc" data-in="18,18.3,19.6,19.85"><h2>Log the set</h2><p>That is insaneFit, the app I am building because I wanted it in my own gym bag.</p><a class="btn" href="/apps/insanefit" data-open="insanefit">See insaneFit</a><a class="btn o" href="https://insanefit.in">insanefit.in</a></section>
-<section class="sc" id="work" data-in="22.55,22.9,24.6,24.9"><h2>Work</h2><p>Five companies since 2018. Tap one to open it.</p><div class="list" id="wl">{{WORK}}</div></section>
-<section class="sc" id="build" data-in="27.1,27.45,28.3,28.6"><h2>Apps I build</h2><p>What I make after hours. Tap one to see it running.</p></section>
+<section class="sc" id="work" data-in="22.55,22.9,24.6,24.9"><h2 tabindex="-1">Work</h2><p>Five companies since 2018. Tap one to open it.</p><div class="list" id="wl">{{WORK}}</div></section>
+<section class="sc" id="build" data-in="27.1,27.45,28.3,28.6"><h2 tabindex="-1">Apps I build</h2><p>What I make after hours. Tap one to see it running.</p></section>
 <section class="sc" data-in="32.5,32.8,33.8,34.05"><h2>Play</h2><p>Then the controller comes out.</p></section>
-<section class="sc" id="contact" data-in="38.95,39.3,99,100"><h2>Your turn. Say hey.</h2><p>Open to Lead, Staff and Senior Frontend roles in Delhi NCR.</p><a class="btn" href="https://wa.me/919971340719">WhatsApp me</a><a class="btn o" href="mailto:animeshsbasak@gmail.com">animeshsbasak@gmail.com</a><div class="more"><a href="https://www.linkedin.com/in/animeshbasak">LinkedIn</a><a href="https://github.com/animeshbasak">GitHub</a><a href="/resume.pdf">Résumé</a><a href="/about" data-open="about">Everything about me</a></div></section>
+<section class="sc" id="contact" data-in="38.95,39.3,99,100"><h2 tabindex="-1">Your turn. Say hey.</h2><p>Open to Lead, Staff and Senior Frontend roles in Delhi NCR.</p><a class="btn" href="https://wa.me/919971340719">WhatsApp me</a><a class="btn o" href="mailto:animeshsbasak@gmail.com">animeshsbasak@gmail.com</a><div class="more"><a href="https://www.linkedin.com/in/animeshbasak">LinkedIn</a><a href="https://github.com/animeshbasak">GitHub</a><a href="/resume.pdf">Résumé</a><a href="/about" data-open="about">Everything about me</a></div></section>
 <div id="soft" aria-hidden="true"><div id="fly"></div><div id="stack"><div class="ui l-data"><pre></pre></div><div class="ui l-code"><pre></pre></div><div class="ui l-comp"></div><div class="ui l-ui"></div></div></div>
 <div id="phone" class="ui" aria-hidden="true"></div>
-<div id="deck">{{CARDS}}</div><canvas id="me" aria-hidden="true"></canvas><p id="count" aria-live="polite"></p>
+<div id="deck" role="group" aria-label="Apps I build">{{CARDS}}</div><canvas id="me" aria-hidden="true"></canvas><p id="count"></p><p id="tell" class="vh" role="status"></p>
 <div id="cam"><canvas width="320" height="200" aria-hidden="true"></canvas><p><a href="https://www.youtube.com/@animeshbasak">on YouTube</a></p></div>
 <div id="hint"><span class="go1">Scroll. Go back and it rewinds.</span><span class="go2">Getting the film ready <span id="pct"></span></span><i></i></div>
-</div></main>
-<section id="text" aria-labelledby="th">{{TEXT}}</section>
+</div></div>
+<section id="text" aria-labelledby="th" tabindex="-1">{{TEXT}}</section></main>
 <dialog id="dlg" aria-labelledby="dt"><div id="d"></div></dialog>
 <script type="module" src="/film/1/film.js"></script>{{ANALYTICS}}
 </body></html>

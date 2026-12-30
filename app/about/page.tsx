@@ -26,7 +26,7 @@ export default function Page() {
     <h2>How I build</h2>
     <p>I run each product as a full project: idea, requirements, architecture, design, build, test, release. The decisions at every stage are mine. AI is the tool I build with.</p>
     <h2>Where I have worked</h2>
-    <ul className="rows">{work.map((w) => <li key={w.id}><a href={w.path}><b>{w.name}</b>{' '}<span>{w.dates}</span>{' '}<em>{w.role}</em></a></li>)}</ul>
+    <ul className="rows" role="list">{work.map((w) => <li key={w.id}><a href={w.path}><b>{w.name}</b>{' '}<span>{w.dates}</span>{' '}<em>{w.role}</em></a></li>)}</ul>
     <h2>Education</h2>
     <p>B.Tech in Computer Science and Engineering, Inderprastha Engineering College, Delhi NCR, 2014 to 2018.</p>
     <Schema nodes={[person, website, { '@type': 'ProfilePage', '@id': `${SITE}/about#page`, url: `${SITE}/about`, name: 'About Animesh Basak', mainEntity: personRef, dateModified: '2026-12-30T00:00:00+05:30' }, crumbs(['Home', '/'], ['About', '/about'])]} />

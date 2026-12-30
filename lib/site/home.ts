@@ -29,9 +29,9 @@ export function homeHtml() {
 <h2 id="th">Lead Frontend Engineer and AI product builder in Delhi NCR</h2>
 <p>I’m Animesh Basak. I lead a squad of 5 to 7 engineers at Airtel Digital in New Delhi, on the Airtel Thanks app. I have 8 years in web and mobile products. Today I work with React, TypeScript, Next.js and React Native, and I design the services behind the screens too. After work I build AI tools and apps of my own.</p>
 <p>I am open to Lead, Staff and Senior Frontend roles in Delhi NCR. I also fit AI product and full-stack work. <a href="/about">More about me and where I fit</a>.</p>
-<h3>Where I have worked</h3><ul>${work.map((w) => row(w.path, w.name, w.line)).join('')}</ul>
-<h3>Apps and AI products I build</h3><ul>${products.map((p) => row(p.path, p.name, `${p.kind}. ${p.status}.`)).join('')}</ul>
-<h3>Writing</h3><ul>${getPublicPosts().map((p) => `<li><a style="display:block" href="/blog/${p.slug}"><b>${esc(p.title)}</b></a></li>`).join('')}</ul><p><a href="/blog">All writing</a></p>
+<h3>Where I have worked</h3><ul role="list">${work.map((w) => row(w.path, w.name, w.line)).join('')}</ul>
+<h3>Apps and AI products I build</h3><ul role="list">${products.map((p) => row(p.path, p.name, `${p.kind}. ${p.status}.`)).join('')}</ul>
+<h3>Writing</h3><ul role="list">${getPublicPosts().map((p) => `<li><a style="display:block" href="/blog/${p.slug}"><b>${esc(p.title)}</b></a></li>`).join('')}</ul><p><a href="/blog">All writing</a></p>
 <h3>Say hey</h3><p><a href="${WHATSAPP}">WhatsApp me</a>, write to <a href="mailto:${EMAIL}">${EMAIL}</a>, or <a href="/resume.pdf">open my résumé</a>.</p>
 <p class="small">About the film: the figure of me, the rooms and the close-ups are AI-generated clips that I directed and edited. The glasses on their own are rendered in Blender. The app screens are real, with sample data. The gym logging screen is redrawn with my own numbers.</p>`
   const fill: Record<string, string> = { HEAD: head, WORK: list, CARDS: cards, TEXT: text, ANALYTICS: process.env.VERCEL ? '<script defer src="/_vercel/insights/script.js"></script>' : '' }

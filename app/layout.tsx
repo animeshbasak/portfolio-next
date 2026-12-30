@@ -14,20 +14,12 @@ export const metadata: Metadata = {
   openGraph: { siteName: NAME, locale: 'en_IN', type: 'website', images: OG_HOME },
   twitter: { card: 'summary_large_image', creator: '@animeshsbasak' },
 }
-const NAV = [['/work', 'Work'], ['/apps', 'Apps'], ['/blog', 'Writing'], ['/about', 'About'], ['/contact', 'Contact']] as const
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={geist.variable}>
       <body>
-        <a className="skip" href="#main">Skip to content</a>
-        {/* plain links: the home page is a film without React, so every step is a normal page load */}
-        <header className="bar">
-          <a className="home" href="/">Animesh<span>&nbsp;Basak</span></a>
-          <nav aria-label="Main">{NAV.map(([href, label]) => <a key={href} href={href}>{label}</a>)}</nav>
-        </header>
-        <main id="main">{children}</main>
-        <footer><div><p>Animesh Basak, Lead Frontend Engineer, New Delhi.</p><a href="https://www.linkedin.com/in/animeshbasak">LinkedIn</a><a href="https://github.com/animeshbasak">GitHub</a><a href="/resume.pdf">Résumé</a><a href="/">Watch the film</a></div></footer>
+        {children}
         {process.env.VERCEL ? <script defer src="/_vercel/insights/script.js" /> : null}
       </body>
     </html>

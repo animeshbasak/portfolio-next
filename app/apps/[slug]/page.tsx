@@ -24,7 +24,7 @@ export default async function Page({ params }: P) {
     <video className="film" src={`${FILM}/media/${p.id}.mp4`} poster={`${FILM}/media/${p.id}.webp`} width={1280} height={720} muted loop playsInline controls preload="none" aria-label={`${p.name} demo, no sound`} />
     <h2>What it does</h2>
     <List items={p.did} />
-    {p.more?.map((m) => <section key={m.h}><h2>{m.h}</h2>{m.p ? <p>{m.p}</p> : null}{m.list ? <List items={m.list} /> : null}{m.code ? <pre tabIndex={0} aria-label="Command"><code>{m.code}</code></pre> : null}</section>)}
+    {p.more?.map((m) => <section key={m.h}><h2>{m.h}</h2>{m.p ? <p>{m.p}</p> : null}{m.list ? <List items={m.list} /> : null}{m.code ? <pre tabIndex={0} role="group" aria-label="Command"><code>{m.code}</code></pre> : null}</section>)}
     {p.faq ? <><h2>Questions</h2>{p.faq.map(([q, a]) => <section key={q}><h3>{q}</h3><p>{a}</p></section>)}</> : null}
     {posts.length ? <><h2>I wrote about it</h2><ul>{posts.map((x) => <li key={x.slug}><a href={`/blog/${x.slug}`}>{x.title}</a></li>)}</ul></> : null}
     <Tags items={p.tags} label="Built with" />

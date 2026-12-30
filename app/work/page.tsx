@@ -11,7 +11,7 @@ export default function Page() {
   return <>
     <h1>Eight years, five companies</h1>
     <p className="lead">I started in banking software in 2018. Today I lead a squad on the Airtel Thanks app, used by 150M+ people a month.</p>
-    <ul className="rows">{work.map((w) => <li key={w.id}><a href={w.path}><b>{w.name}</b>{' '}<span>{w.dates}</span>{' '}<em>{w.role}. {w.line}</em></a></li>)}</ul>
+    <ul className="rows" role="list">{work.map((w) => <li key={w.id}><a href={w.path}><b>{w.name}</b>{' '}<span>{w.dates}</span>{' '}<em>{w.role}. {w.line}</em></a></li>)}</ul>
     <div className="btns"><a className="btn" href="/resume.pdf">Open résumé</a><a className="btn o" href="/apps">Apps I build after work</a></div>
     <Schema nodes={[crumbs(['Home', '/'], ['Work', '/work'])]} />
   </>
