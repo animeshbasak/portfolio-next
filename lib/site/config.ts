@@ -9,9 +9,9 @@ export const PROFILES = {
   X: 'https://x.com/animeshsbasak',
   YouTube: 'https://www.youtube.com/@animeshbasak',
 } as const
-export const HOME_TITLE = 'Animesh Basak | Lead Frontend Engineer and AI product builder, Delhi NCR'
+export const HOME_TITLE = 'Animesh Basak | Lead Frontend Engineer in Delhi NCR'
 export const HOME_DESCRIPTION =
-  'Lead Frontend Engineer at Airtel Digital, New Delhi. 8 years of React, TypeScript, Next.js and React Native, and builder of AI tools and apps like Trinetra and PAARTH. Open to lead roles.'
+  'Lead engineer for frontend at Airtel Digital, New Delhi. 8 years in web and mobile products, and maker of AI tools like Trinetra and PAARTH. Open to lead roles.'
 
 const PERSON = `${SITE}/#person`
 export const person = {
@@ -25,7 +25,7 @@ export const person = {
   jobTitle: 'Lead Frontend Engineer',
   description:
     'Lead Frontend Engineer at Airtel Digital in Delhi NCR, India. Builds React, Next.js, TypeScript and React Native products, the services behind them, and AI tools of his own.',
-  disambiguatingDescription: 'Frontend and AI product engineer in New Delhi, India. Maker of Trinetra, PAARTH and insaneFit.',
+  disambiguatingDescription: 'Lead frontend engineer in New Delhi, India, who also builds AI products. Maker of Trinetra, PAARTH and insaneFit.',
   worksFor: { '@type': 'Organization', name: 'Airtel Digital' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Inderprastha Engineering College' },
   address: { '@type': 'PostalAddress', addressLocality: 'New Delhi', addressRegion: 'Delhi NCR', addressCountry: 'IN' },
@@ -33,6 +33,9 @@ export const person = {
   sameAs: Object.values(PROFILES),
 }
 export const personRef = { '@id': PERSON }
+// pages that do not describe the person in full still say who it is
+export const author = { '@type': 'Person', '@id': PERSON, name: NAME, url: SITE }
+export const OG_HOME = [{ url: `${FILM}/og/home.jpg`, width: 1200, height: 630, alt: 'Animesh Basak, Lead Frontend Engineer, Delhi NCR' }]
 export const website = { '@type': 'WebSite', '@id': `${SITE}/#website`, url: SITE, name: NAME, inLanguage: 'en', author: personRef }
 export const graph = (...nodes: object[]) => JSON.stringify({ '@context': 'https://schema.org', '@graph': nodes }).replace(/</g, '\\u003c')
 export const crumbs = (...items: [string, string][]) => ({

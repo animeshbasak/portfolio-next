@@ -3,14 +3,14 @@ import type { ComponentProps, ReactNode } from 'react'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import { notFound } from 'next/navigation'
 import { Around, Schema, day } from '../../../components/site/bits'
-import { FILM, SITE, crumbs, person, personRef } from '../../../lib/site/config'
+import { FILM, OG_HOME, SITE, crumbs, person, personRef } from '../../../lib/site/config'
 import { getPublicPostBySlug, getPublicPosts } from '../../../lib/portfolio/public-blog'
 type P = { params: Promise<{ slug: string }> }
 export const dynamicParams = false
 export const generateStaticParams = () => getPublicPosts().map((p) => ({ slug: p.slug }))
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const p = getPublicPostBySlug((await params).slug)
-  return p ? { title: p.title, description: p.excerpt, alternates: { canonical: `/blog/${p.slug}` }, openGraph: { type: 'article', title: p.title, description: p.excerpt, url: `/blog/${p.slug}`, publishedTime: p.date, authors: [`${SITE}/about`] } } : {}
+  return p ? { title: p.title, description: p.excerpt, alternates: { canonical: `/blog/${p.slug}` }, openGraph: { type: 'article', title: p.title, description: p.excerpt, url: `/blog/${p.slug}`, publishedTime: p.date, authors: [`${SITE}/about`], images: OG_HOME } } : {}
 }
 const parts = {
   a: ({ href = '', children }: ComponentProps<'a'>) => <a href={href}>{children}</a>,

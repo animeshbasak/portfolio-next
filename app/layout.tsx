@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
-import { FILM, HOME_DESCRIPTION, HOME_TITLE, NAME, SITE } from '../lib/site/config'
+import { HOME_DESCRIPTION, HOME_TITLE, NAME, OG_HOME, SITE } from '../lib/site/config'
 import './site.css'
 
 const geist = localFont({ src: './_fonts/geist.woff2', weight: '100 900', variable: '--geist', display: 'swap' })
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description: HOME_DESCRIPTION,
   authors: [{ name: NAME, url: SITE }],
   creator: NAME,
-  openGraph: { siteName: NAME, locale: 'en_IN', type: 'website', images: [{ url: `${FILM}/og/home.jpg`, width: 1200, height: 630, alt: 'Animesh Basak, Lead Frontend Engineer, Delhi NCR' }] },
+  openGraph: { siteName: NAME, locale: 'en_IN', type: 'website', images: OG_HOME },
   twitter: { card: 'summary_large_image', creator: '@animeshsbasak' },
 }
 const NAV = [['/work', 'Work'], ['/apps', 'Apps'], ['/blog', 'Writing'], ['/about', 'About'], ['/contact', 'Contact']] as const

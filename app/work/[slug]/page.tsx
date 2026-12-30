@@ -1,14 +1,14 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { Around, CaseStudy, List, Schema, Tags } from '../../../components/site/bits'
-import { crumbs } from '../../../lib/site/config'
+import { OG_HOME, crumbs } from '../../../lib/site/config'
 import { work } from '../../../lib/site/content'
 type P = { params: Promise<{ slug: string }> }
 export const dynamicParams = false
 export const generateStaticParams = () => work.map((w) => ({ slug: w.slug }))
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { slug } = await params, w = work.find((x) => x.slug === slug)
-  return w ? { title: w.title, description: w.description, alternates: { canonical: w.path }, openGraph: { title: w.title, description: w.description, url: w.path } } : {}
+  return w ? { title: w.title, description: w.description, alternates: { canonical: w.path }, openGraph: { title: w.title, description: w.description, url: w.path, images: OG_HOME } } : {}
 }
 export default async function Page({ params }: P) {
   const { slug } = await params, i = work.findIndex((x) => x.slug === slug)

@@ -1,7 +1,7 @@
 ---
 title: "Shipping Alone with AI Agents: The Gates I Keep"
 slug: "shipping-alone-with-ai-agents"
-excerpt: "Agents made writing code the cheap part of my independent work. Deciding what is ready, true and safe to ship is still mine. Five checkpoints I use, and where they came from."
+excerpt: "AI agents speed up my independent work. The idea, the design and the decision to ship stay mine. Five checkpoints I use, and where they came from."
 category: "Engineering"
 date: "2026-12-03"
 featured: true
@@ -10,11 +10,11 @@ tags: ["AI Agents", "Independent Products", "Testing", "Product Engineering", "L
 
 Since October I have been building several products on my own, alongside my day job: a private medical-records app, a debt-freedom coach, a fitness and food app, a Mac utility for AI coding limits, and the agent tooling that holds it together. I set the idea, the architecture and the tests. Claude Code and a few other agents draft code inside that plan.
 
-That changed the shape of the work more than I expected. Producing code stopped being the slow part. Deciding what is actually ready became the whole job.
+That changed the shape of the work more than I expected. Drafting is faster now. Deciding what to build, how it should work and when it is ready is still my job.
 
 ## Where the habit comes from
 
-My first job was quality engineering: automating UI and API tests for a banking platform. Since then I have moved into frontend development and, now, leading frontend work across web and mobile. The thread that never left is a question QA teaches early: *how do you know?*
+In my first job I built interface modules and automated UI and API tests for a banking platform. Since then I have moved fully into frontend, and now lead that work across web and mobile. The thread that never left is a question QA teaches early: *how do you know?*
 
 Working with agents makes that question urgent again. An agent will report a task as done with complete confidence. Sometimes it is. So I put checkpoints in front of the things that matter, and I try to make each one cheap enough that I never skip it.
 
@@ -22,7 +22,7 @@ Working with agents makes that question urgent again. An agent will report a tas
 
 No new product or major feature starts until a short pre-development checklist is signed off: what the first release includes and excludes, the privacy model, store and legal requirements, the name, and the order the work happens in.
 
-The name sounds like the least important item. It was not. My AI-limits app started as Headroom, until I found other trackers already using it. Pacekeeper came next, and a review turned up a similarly named tool. It is now **Baaki**, Hindi for "what's left", and a proper trademark search is still on the list before it goes public. Finding that in week one cost an afternoon. Finding it after launch would have cost a brand.
+The name sounds like the least important item. It was not. My AI-limits app started as Headroom, until I found other trackers already using it. Pacekeeper came next, and a review turned up a similarly named tool. It is now **Baaki**, Hindi for "what's left". Finding that in week one cost an afternoon. Finding it after launch would have cost a brand.
 
 ## 2. A reviewer who didn't write it
 
@@ -38,9 +38,9 @@ The more useful habit is the handoff table at the end of each agent run, with tw
 
 ## 4. A human yes for anything that can't be undone
 
-My agents can read, draft, build and test. They do not publish, pay, push to a store or delete without my explicit approval, and the approval belongs to one action, not to a whole session.
+The agents I use can read, draft, and run builds and tests. They do not publish, pay, push to a store or delete without my explicit approval, and the approval belongs to one action, not to a whole session.
 
-The same rule shows up inside the products. The medical-records app reads a prescription on the phone, but nothing is saved until the person confirms each line, and anything it is unsure about stays empty rather than guessed. When software moves faster than people can check it, the confirmation step is the product.
+The same rule shows up inside the products. The medical-records app reads a prescription on the phone, but nothing is saved until the person confirms each line, and anything it is unsure about is left for the person to fill in. When software moves faster than people can check it, the confirmation step is the product.
 
 ## 5. Pausing is a decision too
 
@@ -50,4 +50,4 @@ At the end of November the debt coach was code-complete for its pre-beta. I paus
 
 None of these gates are about AI. They are the same things I care about when leading engineers: make the problem clear before the code, as I wrote in [HLD Before Keyboard](/blog/hld-before-keyboard); have someone who did not write the change review it; agree on what *verified* means; and keep a person accountable for anything irreversible.
 
-Agents just remove the delay that used to hide a missing step. When a draft takes minutes instead of days, the checkpoints are what is left of engineering judgment, and they are worth keeping sharp.
+Agents just remove the delay that used to hide a missing step. The decisions, and the checks behind them, are where the engineering is, and they are worth keeping sharp.

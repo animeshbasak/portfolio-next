@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { Around, List, Schema, Tags } from '../../../components/site/bits'
-import { FILM, SITE, crumbs, personRef } from '../../../lib/site/config'
+import { FILM, SITE, author, crumbs } from '../../../lib/site/config'
 import { products } from '../../../lib/site/content'
 import { getPublicPosts } from '../../../lib/portfolio/public-blog'
 type P = { params: Promise<{ slug: string }> }
@@ -30,8 +30,8 @@ export default async function Page({ params }: P) {
     <Tags items={p.tags} label="Built with" />
     <Around prev={at(-1)} next={at(1)} />
     <Schema nodes={[
-      { '@type': 'SoftwareApplication', '@id': `${SITE}${p.path}#app`, name: p.name, description: p.description, url: SITE + p.path, applicationCategory: p.category, operatingSystem: p.os, author: personRef, image: `${SITE}${FILM}/og/${p.id}.jpg`, ...(p.repo ? { codeRepository: p.repo, isAccessibleForFree: true } : {}) },
-      { '@type': 'VideoObject', name: `${p.name} demo`, description: p.description, thumbnailUrl: `${SITE}${FILM}/og/${p.id}.jpg`, uploadDate: '2026-12-30T00:00:00+05:30', contentUrl: `${SITE}${FILM}/media/${p.id}.mp4` },
+      { '@type': 'SoftwareApplication', '@id': `${SITE}${p.path}#app`, name: p.name, description: p.description, url: SITE + p.path, applicationCategory: p.category, operatingSystem: p.os, author, image: `${SITE}${FILM}/og/${p.id}.jpg`, ...(p.repo ? { sameAs: [p.repo], isAccessibleForFree: true } : {}) },
+      { '@type': 'VideoObject', name: `${p.name} demo`, description: p.description, thumbnailUrl: `${SITE}${FILM}/og/${p.id}.jpg`, uploadDate: '2026-12-30T00:00:00+05:30', duration: `PT${p.seconds}S`, contentUrl: `${SITE}${FILM}/media/${p.id}.mp4` },
       crumbs(['Home', '/'], ['Apps', '/apps'], [p.name, p.path]),
     ]} />
   </>

@@ -36,6 +36,7 @@ const appExtra: Record<string, Extra> = {
     title: 'Baaki: a Claude Code usage limit tracker for Mac', h1: 'Baaki, a usage limit tracker for Claude Code', category: 'DeveloperApplication', os: 'macOS',
     description: 'A Mac menu bar app that reads Claude Code’s own limit data, forecasts when you will run out, and warns you at 70, 80 or 90%. Mac beta in development.',
     faq: [['How does Baaki know my Claude Code limit?', 'It reads the limit data Claude Code already keeps on your Mac, then forecasts when you will reach the limit at your current pace.'], ['Does it send my data anywhere?', 'No. Everything stays on the Mac.'], ['Is it made by Anthropic?', 'No. It is my own project and is not affiliated with Anthropic or any other AI provider.'], ['Can I use it today?', 'Not yet. The Mac beta is in development.']],
+    posts: ['shipping-alone-with-ai-agents'],
   },
   trinetra: {
     title: 'Trinetra: keep your Mac awake while Claude Code works', h1: 'Trinetra keeps your Mac awake while AI agents work', category: 'DeveloperApplication', os: 'macOS 13 or later', repo: 'https://github.com/animeshbasak/trinetra',
@@ -43,15 +44,15 @@ const appExtra: Record<string, Extra> = {
     more: [
       { h: 'The problem', p: 'You start a long task in Claude Code, pick it up on your phone with Remote Control, close the lid and walk away. Then the MacBook sleeps and the session dies. Trinetra watches your agents through their own hooks and holds the Mac awake only while one is working.' },
       { h: 'Keep the Mac awake for one command', p: 'For builds and scripts without hooks, wrap the command. The Mac stays awake for exactly as long as it runs.', code: 'trinetra run -- ./train.sh' },
-      { h: 'Safe by default', list: ['Stops at 10% battery and when the Mac gets too hot, checked by the app and again by its helper.', 'A 12-hour cap.', 'Normal sleep comes back if the app quits, crashes or goes quiet for 2 minutes.'] },
+      { h: 'Safe by default', list: ['Stops at 10% battery, or when the Mac gets too hot.', 'A 12-hour cap.', 'Normal sleep comes back if the app quits, crashes or goes quiet for 2 minutes.'] },
     ],
-    faq: [['How is it different from Amphetamine or caffeinate?', 'Those keep a Mac awake for a time you set. Trinetra knows when your coding agents are working and lets the Mac sleep 3 minutes after they finish. It also works on battery with the lid closed.'], ['Which agents does it support?', 'Claude Code, Codex, Gemini CLI and Cursor.'], ['Is it free?', 'Yes. It is open source under the MIT licence, with no telemetry. It is an early version, v0.1, built from source.']],
+    faq: [['How is it different from Amphetamine or caffeinate?', 'Those keep a Mac awake for a set time or until you stop them. Trinetra knows when your coding agents are working, and lets the Mac sleep 3 minutes after they finish. It also works on battery with the lid closed.'], ['Which agents does it support?', 'Claude Code, Codex, Gemini CLI and Cursor.'], ['Is it free?', 'Yes. It is open source under the MIT licence, with no telemetry. It is an early version, v0.1. There is no ready download yet, so you build it from source.']],
   },
   paarth: {
     title: 'PAARTH: open-source skill router for Claude Code', h1: 'PAARTH, a router and memory for Claude Code', category: 'DeveloperApplication', os: 'macOS, Linux', repo: 'https://github.com/animeshbasak/Paarth',
-    description: 'An open-source layer for Claude Code, Cursor and Copilot. It picks the workflow, remembers your project, stops risky commands and watches the cost.',
+    description: 'An open-source layer for Claude Code, Cursor and Copilot. It picks the workflow, remembers your project, guards against risky commands and watches the cost.',
     more: [
-      { h: 'What it does', list: ['Picks a workflow for the task from 56 skills, for example debugging, then tests, then a check.', 'Keeps decisions and corrections between sessions, and between tools.', 'Stops commands such as rm -rf, force pushes and database drops before they run.', 'Shows daily spend, each figure marked measured or estimated, and can move to a free local model near a limit.'] },
+      { h: 'What it does', list: ['Picks a workflow for the task from 56 skills, for example debugging, then tests, then a check.', 'Keeps decisions and corrections between sessions, and between tools.', 'In Claude Code, blocks commands such as rm -rf, force pushes and database drops before they run. Other tools get the same rules as instructions.', 'Shows daily spend, each figure marked measured or estimated, and can move to a free local model near a limit.'] },
       { h: 'Install', p: 'It needs no server and no account.', code: 'git clone https://github.com/animeshbasak/Paarth\nbash Paarth/install.sh' },
     ],
     faq: [['Which tools does PAARTH work with?', 'Claude Code, Cursor, Copilot, Gemini, Windsurf, Codex, Continue, Aider and Antigravity.'], ['Was it called something else before?', 'Yes. Earlier posts call it SuperAgent.'], ['Is it free?', 'Yes. The router is open source under the MIT licence. The assistant and its phone and watch apps are not public yet.']],
@@ -60,7 +61,7 @@ const appExtra: Record<string, Extra> = {
   glass: {
     title: 'Lumen: an ad-free Fire TV home screen', h1: 'Lumen, an ad-free home screen for Fire TV', category: 'MultimediaApplication', os: 'Fire OS',
     description: 'A calm, ad-free Fire TV home screen built on the open-source dumbtv. One search looks inside every streaming app and opens the title directly.',
-    faq: [['Does Lumen show ads?', 'No. It is a calm home screen with no ads.'], ['Can I use it today?', 'It is in daily use on my own Fire TV and in early access.']],
+    faq: [['Does Lumen show ads?', 'No. It is a launcher with no ads: your apps, one search and what to watch tonight.'], ['Can I use it today?', 'It is in daily use on my own Fire TV and in early access.']],
   },
   lakshya: {
     title: 'Lakshya Hub: a job search workspace, in personal beta', h1: 'Lakshya Hub, from résumé to application in one place', category: 'BusinessApplication', os: 'Web',
@@ -73,8 +74,9 @@ const appExtra: Record<string, Extra> = {
   },
 }
 
+const SECONDS: Record<string, number> = {'baaki': 40, 'glass': 40, 'insanefit': 52, 'lakshya': 36, 'moolu': 50, 'paarth-trader': 36, 'paarth': 42, 'parchapedia': 46, 'trinetra': 40}
 export const work = (rawWork as Work[]).map((w) => ({ ...w, slug: slugOf(w.id), path: `/work/${slugOf(w.id)}`, ...workExtra[w.id] }))
-export const products = (rawProducts as Product[]).map((p) => ({ ...p, slug: slugOf(p.id), path: `/apps/${slugOf(p.id)}`, ...(appExtra[p.id] as Extra) }))
+export const products = (rawProducts as Product[]).map((p) => ({ ...p, slug: slugOf(p.id), path: `/apps/${slugOf(p.id)}`, ...(appExtra[p.id] as Extra), seconds: SECONDS[p.id] }))
 export { skills, writing }
 export type WorkPage = (typeof work)[number]
 export type AppPage = (typeof products)[number]

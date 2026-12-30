@@ -3,7 +3,7 @@ import ContactForm from '../../components/site/ContactForm'
 import { Schema } from '../../components/site/bits'
 import { EMAIL, PROFILES, WHATSAPP, crumbs } from '../../lib/site/config'
 export const metadata: Metadata = {
-  title: 'Contact', description: 'Write to Animesh Basak about Lead, Staff and Senior Frontend roles in Delhi NCR, or a part-time remote frontend project. Email, WhatsApp or LinkedIn.',
+  title: 'Contact me about a frontend role or project', description: 'Write to Animesh Basak about Lead, Staff and Senior Frontend roles in Delhi NCR, or a part-time remote frontend project. Email, WhatsApp or LinkedIn.',
   alternates: { canonical: '/contact' },
 }
 export default function Page() {

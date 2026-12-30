@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { Schema, day } from '../../components/site/bits'
-import { SITE, crumbs, personRef } from '../../lib/site/config'
+import { SITE, author, crumbs } from '../../lib/site/config'
 import { getPublicPosts } from '../../lib/portfolio/public-blog'
 export const metadata: Metadata = {
   title: 'Writing on frontend, AI agents and engineering',
@@ -12,7 +12,7 @@ export default function Page() {
   return <>
     <h1>Writing</h1>
     <p className="lead">What I learned building at work and after it.</p>
-    <ul className="rows">{posts.map((p) => <li key={p.slug}><a href={`/blog/${p.slug}`}><b>{p.title}</b><span><time dateTime={p.date}>{day(p.date)}</time></span><em>{p.excerpt}</em></a></li>)}</ul>
-    <Schema nodes={[{ '@type': 'Blog', '@id': `${SITE}/blog#blog`, url: `${SITE}/blog`, name: 'Writing by Animesh Basak', author: personRef }, crumbs(['Home', '/'], ['Writing', '/blog'])]} />
+    <ul className="rows">{posts.map((p) => <li key={p.slug}><a href={`/blog/${p.slug}`}><b>{p.title}</b>{' '}<span><time dateTime={p.date}>{day(p.date)}</time></span>{' '}<em>{p.excerpt}</em></a></li>)}</ul>
+    <Schema nodes={[{ '@type': 'Blog', '@id': `${SITE}/blog#blog`, url: `${SITE}/blog`, name: 'Writing by Animesh Basak', author }, crumbs(['Home', '/'], ['Writing', '/blog'])]} />
   </>
 }

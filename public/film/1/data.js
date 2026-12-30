@@ -40,7 +40,7 @@ export const products = [
     tags: ['React Native', 'Expo', 'TypeScript', 'SQLCipher'] },
   { id: 'parchapedia', name: 'ParchaPedia', kind: 'Medical papers', status: 'In development', size: [1280, 720],
     text: 'A free phone app that reads a family’s medical papers on the phone and files them by person, kind and doctor. It began with my own family’s papers.',
-    did: ['Add the whole heap at once: photos, PDFs or a scan.', 'Every doctor gets a section with complaint, medicines, tests and advice.', 'If a dose is not clear, it says “see the paper” and does not guess.', 'Papers are encrypted on the phone. No account, no ads.', 'More than 20,000 automated tests.'],
+    did: ['Add the whole heap at once: photos, PDFs or a scan.', 'Every doctor gets a section with complaint, medicines, tests and advice.', 'If a dose is not clear, it asks you to check the paper.', 'Papers are encrypted on the phone. No account, no ads.', 'More than 20,000 automated tests.'],
     tags: ['React Native', 'Expo', 'On-device OCR', 'SQLCipher'] },
   { id: 'baaki', name: 'Baaki', kind: 'AI limits', status: 'In development, Mac beta first', size: [1280, 720], c: '#fbbf24',
     text: 'See when you will hit your AI limit, and what to do before it. A Mac menu-bar app that reads Claude Code’s own limit data and forecasts when you will run out.',
