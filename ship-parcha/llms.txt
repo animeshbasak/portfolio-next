@@ -1,0 +1,14 @@
+# ParchaPedia
+
+> Keep the prescriptions, bills, lab reports and scans of the whole family in order on one phone. Free, no ads, no account, works offline. Still being tested.
+
+ParchaPedia reads prescriptions, bills, lab reports and scan reports on your phone and files each one under the right person. It is made in India, for families who look after parents and grandparents.
+
+ParchaPedia is still being tested. It is not in any store, and not for real medicines or records yet.
+
+## Pages
+
+- [Walk through the app](https://parchapedia.animeshbasak.com/): the app in twelve pictures
+- [About the app](https://parchapedia.animeshbasak.com/about/): what it does, what it does not do, questions
+- [In Hindi](https://parchapedia.animeshbasak.com/hi/)
+- [Privacy policy](https://parchapedia.animeshbasak.com/privacy/)
