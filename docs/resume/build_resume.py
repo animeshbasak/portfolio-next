@@ -1,11 +1,19 @@
-"""Build the one-page public résumé (public/resume-public.pdf) from the approved record.
+"""Build the one-page résumé from the approved record.
 
-Sources: the October 2026 public résumé and the Airtel write-up Animesh approved on
-31 Oct 2026. Only finished or live projects; no internal tool or script names.
-Run: python3 docs/resume/build_resume.py
+Base: the résumé Atlassian shortlisted (29 Nov 2026). Airtel 2026 work: his own work
+record, confirmed by him on 31 Dec 2026. No internal tool, script, ticket or repo names,
+nothing that is not true, eSIM activation is not described as live for everyone, and the
+chat-based Self-KYC work stays out (not in production).
+
+Preview: python3 docs/resume/build_resume.py /tmp/resume.pdf
+Site:    python3 docs/resume/build_resume.py --site   (writes public/*.pdf)
+
+Kept easy for applicant tracking systems: one column, standard headings, real text,
+one date format, no tables, icons or images. tests: docs/resume/check_ats.py
 """
 from pathlib import Path
 import shutil
+import sys
 from reportlab.lib.colors import HexColor
 from reportlab.lib.enums import TA_LEFT
 from reportlab.lib.pagesizes import letter
@@ -16,8 +24,11 @@ from reportlab.pdfgen import canvas
 from reportlab.platypus import Paragraph
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'public' / 'resume-public.pdf'
-COPIES = [ROOT / 'public' / 'resume.pdf', ROOT / 'public' / 'Animesh_Basak_Resume_2026.pdf']
+SITE = '--site' in sys.argv
+if not SITE and len(sys.argv) < 2:
+    sys.exit('Give an output path, or --site to replace the PDFs on the site')
+OUT = ROOT / 'public' / 'resume-public.pdf' if SITE else Path(sys.argv[1])
+COPIES = [ROOT / 'public' / 'resume.pdf', ROOT / 'public' / 'Animesh_Basak_Resume_2026.pdf'] if SITE else []
 
 FONT_DIR = Path('/usr/share/fonts/truetype/liberation')
 for name, file in [('Sans', 'LiberationSans-Regular.ttf'), ('Sans-Bold', 'LiberationSans-Bold.ttf'), ('Sans-Italic', 'LiberationSans-Italic.ttf'), ('Sans-BoldItalic', 'LiberationSans-BoldItalic.ttf')]:
@@ -33,7 +44,8 @@ y = H - 34
 c = canvas.Canvas(str(OUT), pagesize=letter)
 c.setTitle('Animesh Basak - Lead Frontend Engineer - Résumé')
 c.setAuthor('Animesh Basak')
-c.setSubject('Lead Frontend Engineer, New Delhi')
+c.setSubject('Lead Frontend Engineer | React, TypeScript, React Native, BFF')
+c.setKeywords('Lead Frontend Engineer, React, TypeScript, JavaScript, Next.js, React Native, Micro-frontends, BFF')
 
 
 def para(markup, size=8.3, lead=1.19, space=0.0, indent=0, bold=False, font=None):
@@ -62,61 +74,64 @@ def bullet(markup):
 
 
 def role(title, dates, org):
+    # Dates share the company line: right-aligned dates get split from the job by some readers.
     global y
-    top = y
-    para(f'<b>{title}</b>', 8.9, space=0)
-    c.setFont('Sans', 8.9); c.setFillColor(INK); c.drawRightString(W - X, top - 8.4, dates)
-    if org:
-        para(f'<i>{org}</i>', 8.6, space=0.8)
+    y -= 4
+    para(f'<b>{title}</b>', 9.2, space=0.4)
+    parts = org.split(' | ')
+    para(' | '.join(parts[:2] + [f'<b>{dates}</b>'] + parts[2:]), 8.6, space=1)
 
 
 para('<b>Animesh Basak</b>', 21, lead=1.1, space=1)
-para('Lead Frontend Engineer&nbsp; |&nbsp; React, TypeScript, React Native&nbsp; |&nbsp; BFF&nbsp; |&nbsp; AI-native delivery', 10, space=1.5)
-para('Delhi NCR, India&nbsp; |&nbsp; +91-9971340719&nbsp; |&nbsp; animeshsbasak@gmail.com', 7.8, space=0.5)
-para('linkedin.com/in/animeshbasak&nbsp; |&nbsp; github.com/animeshbasak&nbsp; |&nbsp; animeshbasak.com', 7.8, space=1)
+para('Lead Frontend Engineer | React, TypeScript, React Native | Frontend Architecture &amp; Performance', 10, space=1.5)
+para('Delhi NCR, India | +91-9971340719 | <link href="mailto:animeshsbasak@gmail.com">animeshsbasak@gmail.com</link>', 8.3, space=0.5)
+para('<link href="https://www.linkedin.com/in/animeshbasak">linkedin.com/in/animeshbasak</link> | <link href="https://github.com/animeshbasak">github.com/animeshbasak</link> | <link href="https://animeshbasak.com">animeshbasak.com</link>', 8.3, space=1)
 
 heading('PROFESSIONAL SUMMARY')
-para('Frontend lead with 8 years on high-traffic consumer products: hotels booking at MakeMyTrip (5M+ monthly sessions), merchant payments at Paytm (3M+ active merchants) and the Airtel Thanks app (150M+ MAU). '
-     
-     'Owns journeys end to end: React and TypeScript front ends on mobile web, desktop and React Native, and the <b>BFF layer</b> behind them, with Spring Boot services where needed. '
-     '<b>Ships with AI</b>: MCP-integrated delivery workflows at work, and open-source AI developer tools (PAARTH, Trinetra) outside it.', space=1)
+para('Hands-on Lead Frontend Engineer with 8 years building consumer and merchant web and mobile products in telecom, travel and payments. Leads projects from technical design to production support. Builds reusable React and TypeScript UI and the backend-for-frontend (BFF) layer behind it, modernizes legacy frontends and improves performance and test coverage. Also builds AI tools and mobile apps.', space=1)
 
 heading('SKILLS')
-para('<b>Frontend:</b> TypeScript, JavaScript, React, Next.js, React Native, Angular, Redux, Zustand, Server-Driven / Schema-Driven UI, Design Systems, Component Libraries, HTML5, CSS3', space=0.6)
-para('<b>Architecture &amp; Performance:</b> HLD/LLD, Micro-frontends, Module Federation, Monorepos, SSR, Core Web Vitals, LCP, Critical Rendering Path, Bundle Optimization, Accessibility', space=0.6)
-para('<b>BFF &amp; Backend:</b> BFF design and orchestration, REST API design, Java, Spring Boot, Node.js, Express, Python, SQL, PostgreSQL', space=0.6)
-para('<b>AI:</b> Claude Code, Cursor, Copilot, Codex, MCP servers, LLM applications (RAG, model routing, agentic workflows), agent hooks, local models with Ollama', space=0.6)
-para('<b>Quality &amp; Delivery:</b> Vitest, Jest, React Testing Library, Sentry, GrowthBook (experimentation), Superset, Jenkins, GitHub Actions, Docker', space=1)
+para('<b>Frontend:</b> React, TypeScript, JavaScript (ES6+), Next.js, React Native, Angular, State Management (Redux, Zustand), HTML5, CSS3/SCSS, Responsive Design, Design Systems, Component Libraries, Schema-Driven UI, Accessibility, Figma', space=0.6)
+para('<b>Architecture &amp; Performance:</b> Frontend Architecture, Micro-frontends, Webpack Module Federation, Monorepos, HLD/LLD, Server-Side Rendering (SSR), Core Web Vitals (LCP), Lighthouse, Critical Rendering Path, Code Splitting, Bundle Optimization, Vite', space=0.6)
+para('<b>BFF &amp; Backend:</b> REST APIs, BFF Design and Orchestration, Java, Groovy, Spring Boot, Node.js, Express, Python, SQL, PostgreSQL', space=0.6)
+para('<b>AI:</b> Claude Code, Cursor, GitHub Copilot, Codex, Model Context Protocol (MCP), LLM APIs, RAG, Model Routing, Agentic Workflows, Ollama', space=0.6)
+para('<b>Quality &amp; Delivery:</b> Jest, Vitest, React Testing Library, JUnit, WebDriverIO, Git, Jenkins CI/CD, GitHub Actions, Sentry, GrowthBook, Docker', space=1)
 
 heading('WORK EXPERIENCE')
-role('Lead Engineer', 'June 2025 - Present', 'Airtel Digital Ltd.&nbsp; |&nbsp; New Delhi, India')
-bullet('Lead a squad of 5-7 engineers across prepaid, postpaid, Airtel One, Black and Self-KYC journeys on the Airtel Thanks app (150M+ MAU), on mobile web, desktop web and React Native; own HLD/LLD with architect sign-off and serve as the final production review gate for code quality and regression safety.')
-bullet('Lead the Gen4 Self-KYC revamp across prepaid, postpaid and eSIM: a multi-page, schema-driven UI catalog and <b>one unified BFF family</b> covering cart, plans, number selection, porting, eSIM, Aadhaar and referee OTP, and order submission, replacing fragmented legacy flows. Phase 1 is live; Phase 2 fixes are verified in production.')
-bullet('Designed the in-flight address-change orchestration (OTP-protected links, parallel order validation, feasibility checks, conditional update or cancel) so customers correct an address instead of cancelling the order.')
-bullet('Shipped prepaid physical-SIM Self-KYC end to end, from acquisition to activation: OTP verification, resumable orders, cart and payment integration, post-payment KYC and SIM pairing.')
-bullet('Shipped <b>Spring Boot REST services</b> for address update, order validation and cancellation, and BFF data mapping for a billing wallet; own GrowthBook experiments, Superset dashboards and Jenkins CI/CD, accountable for reducing P1 incidents.')
-bullet('<b>AI-native delivery:</b> integrated MCP servers into Cursor (Figma designs, API contracts) with context packs for multi-repo work, and built my own AI coding agent for day-to-day Airtel work, adapted from PAARTH, for Cursor and Copilot: plan gates, org-policy checks and context that survives refreshes, across Spring and React codebases.')
-role('Senior Software Engineer II, Frontend', 'July 2024 - May 2025', 'MakeMyTrip India Pvt. Ltd.&nbsp; |&nbsp; Gurugram, India')
-bullet('Raised Lighthouse performance scores from 6 to 8-9 on the <b>hotels booking</b> PWA and desktop web (5M+ monthly sessions) through SSR tuning, LCP optimization and critical-rendering-path work, across a micro-frontend, Module Federation and monorepo architecture.')
-bullet('Resolved a systemic defect generating 1,000+ Sentry errors within 48 hours; built a reusable component architecture that cut onboarding time 30% while sustaining 90%+ test coverage with Vitest, Jest and React Testing Library.')
-role('Software Engineer', 'October 2021 - June 2024', 'One97 Communications Ltd. (Paytm)&nbsp; |&nbsp; Noida, India')
-bullet('Led the migration of legacy merchant workflows to a modern React architecture for journeys serving 3M+ active merchants, using micro-frontends, Module Federation and monorepos; optimized the Soundbox checkout, contributing to a 40% increase in EDC device sales.')
-bullet('As Analytics SPOC, built analytics dashboards that lifted merchant engagement metrics 10-15% and sped up cross-functional product decisions.')
-role('Frontend Developer', 'Jan 2021 - Oct 2021', 'Sparklin Innovations&nbsp; |&nbsp; ICICI Bank (Nirvana)')
-role('Systems Engineer', 'Dec 2018 - Jan 2021', 'Infosys Ltd.&nbsp; |&nbsp; ANZ Bank (FINACLE)')
+role('Lead Engineer', 'Jun 2025 - Present', 'Airtel Digital Ltd. | New Delhi, India')
+bullet('Lead a squad of 5-7 engineers delivering React and TypeScript journeys across mobile web, desktop and React Native on Airtel Thanks (150M+ monthly active users). Author HLD/LLD, coordinate architect sign-off, mentor engineers and own final production code reviews.')
+bullet('Led and built the Self-KYC (Know Your Customer) redesign for prepaid, postpaid and eSIM, replacing legacy flows with schema-driven UI and one common BFF for plans, number porting, OTP, selfie capture and orders. Shipped Phase 1 and verified Phase 2 fixes in production.')
+bullet('Built physical-SIM Self-KYC from acquisition to activation, covering resumable orders, cart, payments, post-payment KYC and SIM pairing. Extended the journey to customers moving from corporate to retail connections.')
+bullet('Designed OTP-protected address correction so eligible in-flight orders can be updated without cancellation. Built the Java Spring Boot REST services for address updates, order validation and cancellation, with automated tests.')
+bullet('Strengthened KYC security and privacy with data tokenization, document ID encryption, face-liveness checks and XSS protection.')
+bullet('Wrote native iOS and Android modules for document upload in React Native, fixed OTP autofill and built a wallet UI with its BFF mapping.')
+bullet('Own Jenkins CI/CD, GrowthBook staged rollouts, Superset dashboards and Sentry error monitoring, accountable for reducing P1 incidents.')
+bullet('Connected Figma designs and API contracts to Cursor via MCP. Built an AI coding agent for Cursor and GitHub Copilot with planning gates and policy checks, plus guides for AI-assisted refactoring and JUnit tests.')
+role('Senior Software Engineer II, Frontend', 'Jul 2024 - May 2025', 'MakeMyTrip India Pvt. Ltd. | Gurugram, India')
+bullet('Improved Lighthouse performance and LCP on the hotel booking PWA and desktop web serving 5M+ monthly sessions. Tuned server-side rendering and the critical rendering path in a micro-frontend monorepo using Webpack Module Federation.')
+bullet('Revamped the hotel booking PWA review page to match the native app and built a reusable pricing footer for multiple payment options. Owned MyPartner search and booking, including buy-now-pay-later gating.')
+bullet('Fixed a production defect generating 1,000+ Sentry errors within 48 hours. Built reusable components that cut onboarding time by 30% while maintaining 90%+ test coverage using Jest, Vitest and React Testing Library.')
+role('Software Engineer', 'Oct 2021 - Jun 2024', 'One97 Communications Ltd. (Paytm) | Noida, India')
+bullet('Led migration of legacy Paytm for Business workflows, including Payments and Settlements, to modular React on a platform serving 3M+ active merchants. Used Webpack Module Federation and a monorepo.')
+bullet('Delivered self-serve EDC purchases and Business Profile updates. Improved Soundbox checkout, helping lift EDC device sales by 40%.')
+bullet('Built dashboards as the merchant analytics point of contact, helping product teams improve merchant engagement metrics by 10-15%.')
+role('Frontend Developer', 'Jan 2021 - Oct 2021', 'Sparklin Innovations | ICICI Bank (Nirvana) | Angular, accessible banking UI')
+role('Systems Engineer', 'Dec 2018 - Jan 2021', 'Infosys Ltd. | ANZ Bank (FINACLE) | React, Angular, Postman, WebDriverIO')
 
-heading('OPEN SOURCE (AI DEVELOPER TOOLS)')
-para('<b>PAARTH</b>&nbsp; |&nbsp; <i>Claude Code, MCP, Python</i>&nbsp; |&nbsp; github.com/animeshbasak/Paarth&nbsp; (v4.1.0, MIT)', space=0.8)
-bullet('A routing layer for AI coding tools: picks the workflow and skills for each request, keeps memory between sessions, asks before risky commands, and can switch to a free local model.')
-para('<b>Trinetra</b>&nbsp; |&nbsp; <i>Swift, SwiftUI, agent hooks</i>&nbsp; |&nbsp; trinetra.animeshbasak.com&nbsp; (v0.1, MIT)', space=0.8)
-bullet('A macOS menu bar app that keeps the Mac awake, lid closed included, exactly while Claude Code, Codex, Gemini CLI or Cursor agents work; live agent list, session summaries and a system monitor.')
-para('<b>Also building:</b> Lakshya Hub (Next.js, LLMs: résumé to tracked application, personal beta) and Lumen (an ad-free Fire TV home screen with a Claude assistant, in daily use). Demos at animeshbasak.com.', space=0.6)
+heading('PROJECTS')
+y -= 1
+para('<b>PAARTH</b> (open source) | Python, Claude Code, MCP | <link href="https://github.com/animeshbasak/Paarth">github.com/animeshbasak/Paarth</link>', space=0.4)
+bullet('Built a coding-agent router with shared workflows, persistent context, action approvals and local model fallback.')
+para('<b>Trinetra</b> (open source) | Swift, SwiftUI | <link href="https://trinetra.animeshbasak.com">trinetra.animeshbasak.com</link>', space=0.4)
+bullet('Built a macOS menu bar app that keeps a Mac awake while coding agents work and shows their activity and system metrics.')
+para('<b>insaneFit</b> (in beta) | React, Capacitor, Swift, Kotlin | <link href="https://insanefit.in">insanefit.in</link>', space=0.4)
+bullet('Building a gym and food companion app for iPhone and Android on my own, with 10,800+ automated tests.')
 
 heading('EDUCATION')
-para('<b>B.Tech, Computer Science and Engineering</b> - Inderprastha Engineering College, Delhi NCR&nbsp; |&nbsp; 2014 - 2018')
+para('<b>B.Tech, Computer Science and Engineering</b> | Inderprastha Engineering College, Delhi NCR | 2014 - 2018')
 
 c.showPage()
 c.save()
 for copy in COPIES:
     shutil.copyfile(OUT, copy)
-print(OUT, f'{y:.0f}pt left above the bottom margin')
+print(OUT, f'{y - 30:.0f}pt left above the bottom margin')
