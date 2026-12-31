@@ -11,7 +11,7 @@ export const PROFILES = {
 } as const
 export const HOME_TITLE = 'Animesh Basak | Lead Frontend Engineer in Delhi NCR'
 export const HOME_DESCRIPTION =
-  'Lead engineer for frontend at Airtel Digital, New Delhi. 8 years in web and mobile products, and maker of AI tools like Trinetra and PAARTH. Open to lead roles.'
+  'Lead Engineer at Airtel Digital, New Delhi. 8 years building consumer interfaces, and maker of AI tools like Trinetra and PAARTH. Open to lead roles.'
 
 const PERSON = `${SITE}/#person`
 export const person = {
@@ -24,7 +24,7 @@ export const person = {
   image: `${SITE}${FILM}/og/home.jpg`,
   jobTitle: 'Lead Frontend Engineer',
   description:
-    'Lead Frontend Engineer at Airtel Digital in Delhi NCR, India. Builds React, Next.js, TypeScript and React Native products, the services behind them, and AI tools of his own.',
+    'Lead Frontend Engineer at Airtel Digital in Delhi NCR, India. Works with React, TypeScript, Next.js and React Native, and builds AI tools of his own.',
   disambiguatingDescription: 'Lead frontend engineer in New Delhi, India, who also builds AI products. Maker of Trinetra, PAARTH and insaneFit.',
   worksFor: { '@type': 'Organization', name: 'Airtel Digital' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Inderprastha Engineering College' },

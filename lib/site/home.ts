@@ -31,7 +31,7 @@ export async function homeHtml() {
   const list = work.map((w) => `<a href="${w.path}" data-open="${w.id}"><b>${esc(w.name)}</b> <span>${years(w.dates)}</span></a>`).join('')
   const text = `
 <h2 id="th">Lead Frontend Engineer and AI product builder in Delhi NCR</h2>
-<p>I’m Animesh Basak. I lead a squad of 5 to 7 engineers at Airtel Digital in New Delhi, on the Airtel Thanks app. I have 8 years in web and mobile products. Today I work with React, TypeScript, Next.js and React Native, and I design the services behind the screens too. After work I build AI tools and apps of my own.</p>
+<p>I’m Animesh Basak, Lead Engineer at Airtel Digital in New Delhi. I have spent 8 years building consumer interfaces, including work at Paytm and MakeMyTrip. Frontend is my core, with experience across backend and React Native. After work I build AI tools and apps of my own.</p>
 <p>I am open to Lead, Staff and Senior Frontend roles in Delhi NCR. I also fit AI product and full-stack work. <a href="/about">More about me and where I fit</a>.</p>
 <h3>Where I have worked</h3><ul role="list">${work.map((w) => row(w.path, w.name, w.line)).join('')}</ul>
 <h3>Apps and AI products I build</h3><ul role="list">${products.map((p) => row(p.path, p.name, `${p.kind}. ${p.status}.`)).join('')}</ul>

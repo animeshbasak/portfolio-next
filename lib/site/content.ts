@@ -1,8 +1,7 @@
 // One source for the film and the pages: the facts live in the film's own data file.
 import { work as rawWork, products as rawProducts, skills, writing } from '../../public/film/1/data.js'
 
-export type Case = { name: string; status: string; why: string; now: string; did?: string[]; flow?: { name: string; steps: string[]; ends: string[] } }
-export type Work = { id: string; name: string; role: string; dates: string; line: string; text: string; did: string[]; tags: string[]; cases?: Case[] }
+export type Work = { id: string; name: string; role: string; dates: string; line: string; text: string; did: string[]; tags: string[] }
 export type Product = { id: string; name: string; kind: string; status: string; text: string; did: string[]; tags: string[]; link?: string[] }
 const SLUG: Record<string, string> = { mmt: 'makemytrip', glass: 'lumen', lakshya: 'lakshya-hub' }
 export const slugOf = (id: string) => SLUG[id] ?? id
@@ -10,11 +9,11 @@ export const slugOf = (id: string) => SLUG[id] ?? id
 type Extra = { title: string; description: string; h1: string; category?: string; os?: string; repo?: string; more?: { h: string; p?: string; list?: string[]; code?: string }[]; faq?: [string, string][]; posts?: string[] }
 
 const workExtra: Record<string, Pick<Extra, 'title' | 'description' | 'h1'>> = {
-  airtel: { title: 'Airtel Digital: leading frontend on the Airtel Thanks app', h1: 'Lead Engineer at Airtel Digital', description: 'How I lead 5 to 7 engineers on the Airtel Thanks app, used by 150M+ people a month: address change, Self-KYC and SIM journeys in React and React Native.' },
-  mmt: { title: 'MakeMyTrip: faster hotel booking on the web', h1: 'Senior Software Engineer II at MakeMyTrip', description: 'Hotels booking on the PWA and desktop web, 5M+ sessions a month. Lighthouse performance from 6 to 8–9 with SSR tuning, LCP work and Module Federation.' },
-  paytm: { title: 'Paytm: merchant journeys in React', h1: 'Software Engineer at Paytm', description: 'Merchant journeys for 3M+ active merchants: the move to React and micro-frontends, the Soundbox checkout and the merchant analytics dashboards.' },
-  sparklin: { title: 'Sparklin: ICICI Bank internet banking', h1: 'Frontend Developer at Sparklin Innovations', description: 'Angular modules and reusable components for ICICI Bank’s internet banking platform, Nirvana, with a focus on usability and accessibility.' },
-  infosys: { title: 'Infosys: banking software for ANZ Bank', h1: 'Systems Engineer at Infosys', description: 'React and Angular interface modules for ANZ Bank’s FINACLE platform, plus UI and API test automation with WebDriverIO and Postman.' },
+  airtel: { title: 'Lead Engineer at Airtel Digital, New Delhi', h1: 'Lead Engineer at Airtel Digital', description: 'Hands-on frontend work with team leadership at Airtel Digital: technical direction, reviews and release readiness, across frontend, backend and React Native.' },
+  mmt: { title: 'MakeMyTrip: performance and reliability on the web', h1: 'Senior Software Engineer II at MakeMyTrip', description: 'Performance and reliability on the travel booking web experience: server rendering, loading behaviour, reusable components and automated tests.' },
+  paytm: { title: 'Paytm: merchant interfaces in React', h1: 'Software Engineer at Paytm', description: 'Modernising merchant interfaces with React and building analytics dashboards, for tools people used to run their businesses.' },
+  sparklin: { title: 'Sparklin: banking interfaces in Angular', h1: 'Frontend Developer at Sparklin Innovations', description: 'Banking interfaces in Angular, with a focus on usability and accessibility.' },
+  infosys: { title: 'Infosys: interfaces and testing for banking software', h1: 'Systems Engineer at Infosys', description: 'React and Angular interfaces for banking software, with API checks in Postman and regression tests in WebDriverIO.' },
 }
 
 const appExtra: Record<string, Extra> = {
