@@ -76,7 +76,7 @@ def bullet(markup):
 def role(title, dates, org):
     # Dates share the company line: right-aligned dates get split from the job by some readers.
     global y
-    y -= 4
+    y -= 3
     para(f'<b>{title}</b>', 9.2, space=0.4)
     parts = org.split(' | ')
     para(' | '.join(parts[:2] + [f'<b>{dates}</b>'] + parts[2:]), 8.6, space=1)
@@ -101,7 +101,7 @@ heading('WORK EXPERIENCE')
 role('Lead Engineer', 'Jun 2025 - Present', 'Airtel Digital Ltd. | New Delhi, India')
 bullet('Lead a squad of 5-7 engineers delivering React and TypeScript journeys across mobile web, desktop and React Native on Airtel Thanks (150M+ monthly active users). Author HLD/LLD, coordinate architect sign-off, mentor engineers and own final production code reviews.')
 bullet('Led and built the Self-KYC (Know Your Customer) redesign for prepaid, postpaid and eSIM, replacing legacy flows with schema-driven UI and one common BFF for plans, number porting, OTP, selfie capture and orders. Shipped Phase 1 and verified Phase 2 fixes in production.')
-bullet('Built physical-SIM Self-KYC from acquisition to activation, covering resumable orders, cart, payments, post-payment KYC and SIM pairing. Extended the journey to customers moving from corporate to retail connections.')
+bullet('Built physical-SIM Self-KYC from order and payment to SIM pairing and activation, then extended it to corporate-to-retail customers.')
 bullet('Designed OTP-protected address correction so eligible in-flight orders can be updated without cancellation. Built the Java Spring Boot REST services for address updates, order validation and cancellation, with automated tests.')
 bullet('Strengthened KYC security and privacy with data tokenization, document ID encryption, face-liveness checks and XSS protection.')
 bullet('Wrote native iOS and Android modules for document upload in React Native, fixed OTP autofill and built a wallet UI with its BFF mapping.')
@@ -112,20 +112,26 @@ bullet('Improved Lighthouse performance and LCP on the hotel booking PWA and des
 bullet('Revamped the hotel booking PWA review page to match the native app and built a reusable pricing footer for multiple payment options. Owned MyPartner search and booking, including buy-now-pay-later gating.')
 bullet('Fixed a production defect generating 1,000+ Sentry errors within 48 hours. Built reusable components that cut onboarding time by 30% while maintaining 90%+ test coverage using Jest, Vitest and React Testing Library.')
 role('Software Engineer', 'Oct 2021 - Jun 2024', 'One97 Communications Ltd. (Paytm) | Noida, India')
-bullet('Led migration of legacy Paytm for Business workflows, including Payments and Settlements, to modular React on a platform serving 3M+ active merchants. Used Webpack Module Federation and a monorepo.')
+bullet('Led migration of legacy Paytm for Business workflows to modular React for 3M+ active merchants, using Module Federation in a monorepo.')
 bullet('Delivered self-serve EDC purchases and Business Profile updates. Improved Soundbox checkout, helping lift EDC device sales by 40%.')
 bullet('Built dashboards as the merchant analytics point of contact, helping product teams improve merchant engagement metrics by 10-15%.')
 role('Frontend Developer', 'Jan 2021 - Oct 2021', 'Sparklin Innovations | ICICI Bank (Nirvana) | Angular, accessible banking UI')
 role('Systems Engineer', 'Dec 2018 - Jan 2021', 'Infosys Ltd. | ANZ Bank (FINACLE) | React, Angular, Postman, WebDriverIO')
 
 heading('PROJECTS')
-y -= 1
-para('<b>PAARTH</b> (open source) | Python, Claude Code, MCP | <link href="https://github.com/animeshbasak/Paarth">github.com/animeshbasak/Paarth</link>', space=0.4)
-bullet('Built a coding-agent router with shared workflows, persistent context, action approvals and local model fallback.')
-para('<b>Trinetra</b> (open source) | Swift, SwiftUI | <link href="https://trinetra.animeshbasak.com">trinetra.animeshbasak.com</link>', space=0.4)
-bullet('Built a macOS menu bar app that keeps a Mac awake while coding agents work and shows their activity and system metrics.')
-para('<b>insaneFit</b> (in beta) | React, Capacitor, Swift, Kotlin | <link href="https://insanefit.in">insanefit.in</link>', space=0.4)
-bullet('Building a gym and food companion app for iPhone and Android on my own, with 10,800+ automated tests.')
+# All projects on the site (public/film/1/data.js), with the same status and tech.
+for name, status, what, tech, link in [
+    ('insaneFit', 'in beta', 'Gym and food app for iPhone and Android', 'React, Capacitor, Swift, Kotlin, SQLCipher, three.js', 'insanefit.in'),
+    ('Moolu', 'in development', 'Personal finance app that reads statements', 'React Native, Expo, TypeScript, SQLCipher', 'moolu.animeshbasak.com'),
+    ('ParchaPedia', 'in development', 'Medical records app', 'React Native, Expo, On-device OCR, SQLCipher', 'parchapedia.animeshbasak.com'),
+    ('PAARTH', 'open source', 'Router for AI coding agents', 'Python, Claude Code, MCP, Ollama', 'github.com/animeshbasak/Paarth'),
+    ('Trinetra', 'open source', 'macOS app that keeps a Mac awake while agents work', 'Swift, SwiftUI, CLI', 'trinetra.animeshbasak.com'),
+    ('Baaki', 'in development', 'macOS menu bar app that forecasts when AI usage limits run out', 'SwiftUI, Rust', ''),
+    ('Lakshya Hub', 'personal beta', 'Job search app that drafts tailored resumes and tracks applications', 'Next.js, TypeScript, LLM APIs', ''),
+    ('Lumen', 'in daily use', 'Fire TV home screen with a Claude assistant, built on open-source dumbtv', 'Java, Fire OS, Claude', ''),
+    ('PAARTH-TRADER', 'in development', 'Trading research lab that runs on paper money', 'Python, Next.js, Claude skills', ''),
+]:
+    para(f'<b>{name}</b> ({status}) | {what} | {tech}' + (f' | <link href="https://{link}">{link}</link>' if link else ''), space=0.6)
 
 heading('EDUCATION')
 para('<b>B.Tech, Computer Science and Engineering</b> | Inderprastha Engineering College, Delhi NCR | 2014 - 2018')
